@@ -115,6 +115,9 @@ td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-
 .badge{display:inline-block;font-size:12px;padding:0 6px;background:var(--soft);border:2px solid var(--line);white-space:nowrap}
 .foot{text-align:center;font-size:13px;margin:10px auto 30px;background:rgba(42,34,48,.85);color:#f4ead6;display:table;padding:4px 12px}
 .mini{display:none}
+.troops label{display:flex;align-items:center;gap:10px;min-height:56px}
+.troops svg{flex:none;width:28px;height:28px}
+.linkbtn{background:none;border:0;padding:0;color:var(--red);text-decoration:underline;font:inherit;cursor:pointer;min-height:32px}
 .hide{display:none!important}
 @media(max-width:600px){.g2,.roles{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.rail div{font-size:11px;padding:4px;overflow-wrap:anywhere}.mini{display:block;width:230px;margin:14px auto 0}.mini svg{width:100%;height:auto;display:block}.brand{margin-right:0;flex:1}.tabs{order:3;width:100%;overflow-x:auto}}
@@ -156,6 +159,7 @@ td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-
   </div>
   <div class="step hide" data-step="2">
     <h2 data-i="histT"></h2><p class="sub" id="srvLine"></p>
+    <div class="note hide" id="memNote"><span data-i="remembered"></span> <button type="button" class="linkbtn" id="clearProf" data-i="clearP"></button></div>
     <div class="g2">
       <div><label class="lbl" for="name"><span data-i="name"></span>&nbsp;<span class="req">*</span></label><input type="text" id="name" maxlength="40" data-ip="nameP" autocomplete="off"></div>
       <div><label class="lbl" for="uid">UID&nbsp;<span class="req">*</span></label><input type="text" id="uid" inputmode="numeric" maxlength="20" data-ip="uidP" autocomplete="off"><div class="hint" data-i="uidH"></div></div>
@@ -166,6 +170,8 @@ td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-
   </div>
   <div class="step hide" data-step="3">
     <h2 data-i="playT"></h2>
+    <label class="lbl"><span data-i="troopQ"></span>&nbsp;<span class="req">*</span></label>
+    <div class="seg troops" id="troopSeg"></div>
     <label class="lbl"><span data-i="actQ"></span>&nbsp;<span class="req">*</span></label>
     <div class="seg" id="actSeg"></div>
     <label class="sw"><input type="checkbox" id="digger"><span class="tg"></span><span><b data-i="dig"></b><small data-i="digD"></small></span></label>
@@ -282,6 +288,15 @@ vi:{codeL:'Mã chỉnh sửa của bạn',codeH:'Hãy lưu mã 6 số này. Dùn
 zh:{codeL:'你的修改码',codeH:'请保存这个 6 位数修改码，修改或取消报名时需与 UID 一起使用。',lookT:'用 UID 和修改码查询',code:'6 位数修改码',look:'查询',notFound:'未找到报名，请检查 UID 和修改码。',eDupReg:'该 UID 已报名此服务器。如需修改，请到“我的报名”。',eTeamNF:'此服务器中找不到该队伍代码，请再向队长确认。',eClosed:'此服务器报名已截止',eNet:'无法连接，请重试。',setup:'网站尚未配置（config.js）',forget:'从此设备移除',editing:'正在修改 UID',newReg:'新报名',mineN2:'此设备上没有保存的报名，请在下方查询。'}};
 for(const k in Y)Object.assign(L[k],Y[k]);
 
+const Z={
+th:{troopQ:'ปกติเล่นเมนทหารสายไหน?',tank:'แทงค์',spear:'หอก',archer:'ธนู',cav:'ม้า',eTroop:'กรุณาเลือกสายทหารหลัก',troop:'สายทหาร',remembered:'ดึงข้อมูลจากการสมัครครั้งก่อนมาให้แล้ว แก้ไขได้ตามต้องการ',clearP:'ล้างข้อมูลที่จำไว้'},
+en:{troopQ:'What is your main troop type?',tank:'Tank',spear:'Spear',archer:'Archer',cav:'Cavalry',eTroop:'Please choose your main troop type',troop:'Troop',remembered:'Filled in from your last registration. Change anything you need.',clearP:'Clear saved details'},
+id:{troopQ:'Biasanya main pasukan utama apa?',tank:'Tank',spear:'Tombak',archer:'Pemanah',cav:'Kavaleri',eTroop:'Pilih pasukan utama',troop:'Pasukan',remembered:'Diisi dari pendaftaran terakhirmu. Ubah jika perlu.',clearP:'Hapus data tersimpan'},
+ko:{troopQ:'주로 어떤 병종을 플레이하나요?',tank:'탱커',spear:'창병',archer:'궁병',cav:'기병',eTroop:'주력 병종을 선택하세요',troop:'병종',remembered:'지난 신청 정보로 채웠습니다. 필요하면 수정하세요.',clearP:'저장된 정보 지우기'},
+vi:{troopQ:'Bạn thường chơi binh chủng chính nào?',tank:'Tank',spear:'Thương',archer:'Cung',cav:'Kỵ binh',eTroop:'Vui lòng chọn binh chủng chính',troop:'Binh chủng',remembered:'Đã điền sẵn từ lần đăng ký trước. Bạn có thể sửa.',clearP:'Xoá thông tin đã lưu'},
+zh:{troopQ:'你平时主玩哪种兵种？',tank:'坦克',spear:'枪兵',archer:'弓兵',cav:'骑兵',eTroop:'请选择主力兵种',troop:'兵种',remembered:'已根据上次报名自动填写，可自行修改。',clearP:'清除已保存的资料'}};
+for(const k in Z)Object.assign(L[k],Z[k]);
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='';try{lang=localStorage.getItem('amity-lang')||''}catch{}
@@ -289,6 +304,11 @@ if(!L[lang]){const n=(navigator.language||'').slice(0,2);lang=L[n]?n:'th'}
 const t=(k,n)=>{const v=L[lang][k]??L.en[k]??k;return n==null?v:String(v).replace('{n}',n)};
 const ACT=[['vh',100],['h',75],['m',50],['l',25]];
 const ROLE=['solo','leader','member'];
+const TROOP=[['tank','<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#2a2230" d="M2 1h12v8h-1v2h-1v2h-2v1H6v-1H4v-2H3V9H2z"/><path fill="#7a8a99" d="M3 2h10v7h-1v2h-1v1h-1v1H6v-1H5v-1H4V9H3z"/><path fill="#c9483b" d="M7 3h2v8H7zM4 6h8v2H4z"/></svg>'],
+['spear','<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#2a2230" d="M11 0h4v4h-1v1h-2v1h-1v1H9v1H8v1H7v1H6v1H5v1H4v1H3v1H2v1H0v-2h1v-1h1v-1h1v-1h1V9h1V8h1V7h1V6h1V5h1V3h1z"/><path fill="#d6dde3" d="M12 1h2v2h-1v1h-1v1h-1V3h1z"/><path fill="#8a5a32" d="M10 5h1v1h-1v1H9v1H8v1H7v1H6v1H5v1H4v1H3v1H2v1H1v-1h1v-1h1v-1h1v-1h1v-1h1V9h1V8h1V7h1V6h1z"/><path fill="#c9483b" d="M9 4h2v2H9z"/></svg>'],
+['archer','<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#2a2230" d="M4 0h4v1h2v1h1v2h1v3h1v2h-1v3h-1v2h-1v1H8v1H4v-2h3v-1h2v-2h1V7h-1V4H8V3H7V2H4z"/><path fill="#8a5a32" d="M5 1h2v1h1v1h1v1h1v3h1v2h-1v3H9v1H8v1H5v-1h2v-1h1v-1h1V9h1V7H9V5H8V4H7V3H5z"/><path fill="#f4f1ea" d="M5 2h1v12H5z"/><path fill="#d6dde3" d="M1 7h10v2H1z"/><path fill="#c9483b" d="M0 6h2v4H0z"/></svg>'],
+['cav','<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#2a2230" d="M9 0h3v1h1v1h1v2h1v4h-2V6h-1v2h-1v3h1v4h-2v-3h-1v-1H6v1H5v3H3v-4H2V8h1V7h2V6h3V3h1z"/><path fill="#8a5a32" d="M10 1h2v1h1v2h1v3h-1V5h-1v2h-1v4h1v3h-1v-3H9v-1H5v1H4v3H3v-3h1V8h1V7h3V4h1V2h1z"/><path fill="#2a2230" d="M11 2h1v1h-1z"/><path fill="#c9483b" d="M8 3h1v4H8z"/></svg>']];
+
 const NATIONS=['TH','KR','ID','CN','JP','VN','MY','SG','PH','TW'];
 const APPS=['Discord','LINE','WhatsApp','KakaoTalk','Telegram','WeChat','Zalo','Facebook'];
 const EXP=['e1','e2','e3','e4'];
@@ -302,7 +322,7 @@ const savePairs=p=>{try{localStorage.setItem('amity-mine',JSON.stringify(p))}cat
 const addPair=(uid,code)=>{const p=loadPairs().filter(x=>!(x.uid===uid&&x.code===code));p.unshift({uid,code});savePairs(p.slice(0,10))};
 const status=k=>{$('status').classList.toggle('hide',!k);$('statusTxt').textContent=k?t(k):''};
 const msg=(el,h,ok)=>{$(el).innerHTML=h?`<div class="msg ${ok?'ok':'err'}">${h}</div>`:''};
-const errKey=e=>{const m=String(e?.message||e||'');for(const [a,b] of [['already_registered','eDupReg'],['team_not_found','eTeamNF'],['server_closed','eClosed'],['uid_invalid','eUid'],['name_required','eName'],['act_required','eAct']])if(m.includes(a))return b;return'eNet'};
+const errKey=e=>{const m=String(e?.message||e||'');for(const [a,b] of [['already_registered','eDupReg'],['team_not_found','eTeamNF'],['server_closed','eClosed'],['uid_invalid','eUid'],['name_required','eName'],['act_required','eAct'],['troop_required','eTroop']])if(m.includes(a))return b;return'eNet'};
 const fmt=(iso,o)=>{try{return new Intl.DateTimeFormat(t('loc'),{timeZone:'UTC',...o}).format(new Date(iso+'T12:00:00Z'))}catch{return iso}};
 const lbl=s=>({day:+s.date.slice(8,10),mon:fmt(s.date,{month:'short',year:'numeric'}),name:fmt(s.date,{day:'numeric',month:'long'}),long:t('starts').replace('{d}',fmt(s.date,{dateStyle:'long'})).replace('{n}',s.days)});
 const actName=k=>ACT.some(a=>a[0]===k)?t(k):'-';
@@ -329,6 +349,8 @@ function applyLang(){
   document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
   const kA=document.querySelector('input[name=act]:checked')?.value,kR=document.querySelector('input[name=role]:checked')?.value||'solo';
   $('actSeg').innerHTML=ACT.map(([k,p])=>`<label><input type="radio" name="act" value="${k}"${k===kA?' checked':''}><div class="meter">${[25,50,75,100].map(q=>`<i class="${q<=p?'on':''}"></i>`).join('')}</div><b>${t(k)}</b><small>${t(k+'D')}</small></label>`).join('');
+  const kT=document.querySelector('input[name=troop]:checked')?.value;
+  $('troopSeg').innerHTML=TROOP.map(([k,ic])=>`<label><input type="radio" name="troop" value="${k}"${k===kT?' checked':''}>${ic}<b>${t(k)}</b></label>`).join('');
   $('roles').innerHTML=ROLE.map(k=>`<label class="rl"><input type="radio" name="role" value="${k}"${k===kR?' checked':''}><b>${t(k)}</b><small>${t(k+'D')}</small></label>`).join('');
   opts('nation',[...NATIONS,'other'],t('sel'),othr);opts('exp',EXP,t('sel'),t);opts('app',[...APPS,'other'],t('app'),othr);
   if(curMsg)curMsg();renderCal();renderMine();setStep(step);
@@ -347,9 +369,10 @@ function loadReg(a,asEdit){
   for(const k of['name','uid','nation','exp','history','app','contact','memo'])$(k).value=a[k]||'';
   $('digger').checked=!!a.digger;
   document.querySelectorAll('input[name=act]').forEach(i=>i.checked=i.value===a.act);
+  document.querySelectorAll('input[name=troop]').forEach(i=>i.checked=i.value===a.troop);
   document.querySelectorAll('input[name=role]').forEach(i=>i.checked=i.value===(a.role||'solo'));
   $('team').value=a.role==='member'?(a.team||''):'';toggleTeam();
-  if(asEdit){editing={sid:a.server_id,uid:a.uid,code:a._code};$('uid').readOnly=true}
+  if(asEdit){editing={sid:a.server_id,uid:a.uid,code:a._code};$('uid').readOnly=true;$('memNote').classList.add('hide')}
 }
 function setStep(n){
   step=n;document.querySelectorAll('.step').forEach(e=>e.classList.toggle('hide',+e.dataset.step!==n));
@@ -361,14 +384,14 @@ function setStep(n){
   if(s)$('srvLine').textContent=t('srv')+': '+lbl(s).long+(own?` · ${t('editing')} ${editing.uid}`:'');
   if(n===4)renderSum();
 }
-function renderSum(){const v=k=>$(k).value.trim();const a=document.querySelector('input[name=act]:checked')?.value,r=document.querySelector('input[name=role]:checked')?.value;
+function renderSum(){const v=k=>$(k).value.trim();const trp=document.querySelector('input[name=troop]:checked')?.value;const a=document.querySelector('input[name=act]:checked')?.value,r=document.querySelector('input[name=role]:checked')?.value;
   const rows=[[t('s1'),curSrv()?lbl(curSrv()).name:'-'],[t('name'),v('name')+' · UID '+v('uid')],[t('nation'),othr(v('nation'))||'-'],[t('exp'),expName(v('exp'))||'-'],
-    [t('actQ'),actName(a)+($('digger').checked?' · DIGGER':'')],[t('roleQ'),roleName(r)+(r==='member'&&v('team')?' · '+v('team').toUpperCase():'')]];
+    [t('troop'),TROOP.some(x=>x[0]===trp)?t(trp):'-'],[t('actQ'),actName(a)+($('digger').checked?' · DIGGER':'')],[t('roleQ'),roleName(r)+(r==='member'&&v('team')?' · '+v('team').toUpperCase():'')]];
   $('sum').innerHTML=rows.map(([k,x])=>`<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('')}
 function check(n){const v=k=>$(k).value.trim();
   if(n===1&&!curSrv())return'ePick';
   if(n===2){if(!v('name'))return'eName';if(!/^\d{4,20}$/.test(v('uid')))return'eUid'}
-  if(n===3){if(!document.querySelector('input[name=act]:checked'))return'eAct';
+  if(n===3){if(!document.querySelector('input[name=troop]:checked'))return'eTroop';if(!document.querySelector('input[name=act]:checked'))return'eAct';
     if(document.querySelector('input[name=role]:checked')?.value==='member'&&!/^[A-Z0-9]{6}$/.test(v('team').toUpperCase()))return'eTeam'}
   return null}
 const err=k=>{curMsg=()=>msg('formMsg',esc(t(k)));curMsg()};
@@ -383,13 +406,13 @@ $('form').addEventListener('submit',async e=>{
   if(!sb)return err('setup');
   const s=curSrv(),v=k=>$(k).value.trim();
   const p={server_id:s.id,name:v('name'),uid:v('uid'),nation:v('nation'),exp:v('exp'),history:v('history'),
-    act:document.querySelector('input[name=act]:checked').value,digger:$('digger').checked,
+    act:document.querySelector('input[name=act]:checked').value,troop:document.querySelector('input[name=troop]:checked').value,digger:$('digger').checked,
     role:document.querySelector('input[name=role]:checked')?.value||'solo',team:v('team').toUpperCase(),
     app:v('app'),contact:v('contact'),memo:v('memo'),lang};
   const code=editing&&editing.sid===s.id?editing.code:null;
   $('submit').disabled=true;
   try{const {data,error}=await sb.rpc('submit_application',{p,p_code:code});if(error)throw error;
-    addPair(p.uid,data.code);editing={sid:s.id,uid:p.uid,code:data.code};$('uid').readOnly=true;
+    addPair(p.uid,data.code);saveProf(p);editing={sid:s.id,uid:p.uid,code:data.code};$('uid').readOnly=true;
     await refreshMine();setStep(4);
     curMsg=()=>msg('formMsg',`✓ ${esc(p.role==='leader'?t('okL'):t('ok'))}${p.role==='leader'?` <span class="code">${esc(data.team)}</span><br>${esc(t('okL2'))}`:''}
       <br><br><b>${esc(t('codeL'))}:</b> <span class="code">${esc(data.code)}</span><br><small>${esc(t('codeH'))}</small>`,true);curMsg();
@@ -427,12 +450,26 @@ $('lookForm').addEventListener('submit',async e=>{
 });
 function resetForm(){editing=null;$('form').reset();$('uid').readOnly=false;toggleTeam()}
 
+
+/* ---------- remember my details ---------- */
+const PROF_KEYS=['name','uid','nation','exp','history','app','contact'];
+const loadProf=()=>{try{return JSON.parse(localStorage.getItem('amity-profile')||'null')}catch{return null}};
+function saveProf(p){const o={};PROF_KEYS.forEach(k=>o[k]=p[k]||'');o.troop=p.troop;o.act=p.act;try{localStorage.setItem('amity-profile',JSON.stringify(o))}catch{}}
+function prefill(){const pr=loadProf();if(!pr||editing)return;let used=false;
+  PROF_KEYS.forEach(k=>{if(!$(k).value&&pr[k]){$(k).value=pr[k];used=true}});
+  for(const n of['troop','act'])if(pr[n]&&!document.querySelector(`input[name=${n}]:checked`)){const i=document.querySelector(`input[name=${n}][value="${CSS.escape(pr[n])}"]`);if(i){i.checked=true;used=true}}
+  $('memNote').classList.toggle('hide',!used)}
+$('clearProf').addEventListener('click',()=>{try{localStorage.removeItem('amity-profile')}catch{}
+  if(!editing){PROF_KEYS.forEach(k=>$(k).value='');document.querySelectorAll('input[name=troop],input[name=act]').forEach(i=>i.checked=false)}
+  $('memNote').classList.add('hide')});
+
 /* ---------- start ---------- */
 async function init(){
   if(!sb){status('setup');return}
   status('connecting');
   try{const {data,error}=await sb.from('servers').select('*').order('start_date');if(error)throw error;
     servers=(data||[]).map(s=>({id:s.id,date:s.start_date,days:s.days,cap:s.cap,open:s.open}));status('');renderCal();await refreshMine();
+    if(!loadProf()&&mine.length){const m=mine[mine.length-1];saveProf(m)}prefill();
   }catch{status('eNet')}
 }
 

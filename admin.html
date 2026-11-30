@@ -116,6 +116,9 @@ td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-
 .badge{display:inline-block;font-size:12px;padding:0 6px;background:var(--soft);border:2px solid var(--line);white-space:nowrap}
 .foot{text-align:center;font-size:13px;margin:10px auto 30px;background:rgba(42,34,48,.85);color:#f4ead6;display:table;padding:4px 12px}
 .mini{display:none}
+.troops label{display:flex;align-items:center;gap:10px;min-height:56px}
+.troops svg{flex:none;width:28px;height:28px}
+.linkbtn{background:none;border:0;padding:0;color:var(--red);text-decoration:underline;font:inherit;cursor:pointer;min-height:32px}
 .hide{display:none!important}
 @media(max-width:600px){.g2,.roles{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.rail div{font-size:11px;padding:4px;overflow-wrap:anywhere}.mini{display:block;width:230px;margin:14px auto 0}.mini svg{width:100%;height:auto;display:block}.brand{margin-right:0;flex:1}.tabs{order:3;width:100%;overflow-x:auto}}
@@ -127,9 +130,9 @@ td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-
 .atabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .atabs button{font:600 15px Anuphan,sans-serif;min-height:42px;padding:4px 16px;border:3px solid var(--edge);background:light-dark(#fffdf6,#1f1a16);color:var(--ink);cursor:pointer}
 .atabs button[aria-selected=true]{background:var(--or);color:#2a2230}
-.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .who{font-size:14px;color:#2a2230;background:#fbf3df;border:2px solid #2a2230;padding:2px 10px;display:inline-block;margin-top:10px}
-@media(max-width:600px){.filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters input{grid-column:1/-1}}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -189,13 +192,15 @@ td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-
       <button class="btn ghost" id="aCsv" type="button" style="flex:0 1 auto">ดาวน์โหลด CSV</button>
       <button class="btn ghost" id="aCopy" type="button" style="flex:0 1 auto">คัดลอก</button></div>
     <div class="stats" id="aStats"></div>
+    <p class="sub" id="aTroops" style="margin:-4px 0 6px"></p>
     <div class="filters">
       <input type="text" id="fQ" placeholder="ค้นหาชื่อ / UID / รหัสทีม" aria-label="ค้นหา">
+      <select class="f" id="fTroop" aria-label="สายทหาร"><option value="">สายทหาร: ทั้งหมด</option><option value="tank">แทงค์</option><option value="spear">หอก</option><option value="archer">ธนู</option><option value="cav">ม้า</option></select>
       <select class="f" id="fAct" aria-label="ออนไลน์"><option value="">ออนไลน์: ทั้งหมด</option><option value="vh">แอคทีฟมาก</option><option value="h">แอคทีฟ</option><option value="m">ค่อนข้างแอคทีฟ</option><option value="l">นานๆ ครั้ง</option></select>
       <select class="f" id="fRole" aria-label="บทบาท"><option value="">บทบาท: ทั้งหมด</option><option value="solo">Solo</option><option value="leader">หัวหน้าทีม</option><option value="member">สมาชิกทีม</option></select>
       <select class="f" id="fDig" aria-label="DIGGER"><option value="">DIGGER: ทั้งหมด</option><option value="1">เฉพาะ DIGGER</option><option value="0">ไม่ใช่ DIGGER</option></select>
     </div>
-    <div class="tbl" style="margin-top:12px"><table><thead><tr><th>#</th><th>ชื่อ / UID</th><th>ประเทศ</th><th>ประวัติ</th><th>ออนไลน์</th><th>บทบาท</th><th>ติดต่อ</th><th>หมายเหตุ</th><th>สมัครเมื่อ</th><th></th></tr></thead><tbody id="aRows"></tbody></table></div>
+    <div class="tbl" style="margin-top:12px"><table><thead><tr><th>#</th><th>ชื่อ / UID</th><th>ประเทศ</th><th>ประวัติ</th><th>สายทหาร</th><th>ออนไลน์</th><th>บทบาท</th><th>ติดต่อ</th><th>หมายเหตุ</th><th>สมัครเมื่อ</th><th></th></tr></thead><tbody id="aRows"></tbody></table></div>
     <p class="sub" id="aEmpty" style="margin-top:10px">ยังไม่มีผู้สมัคร</p>
   </div>
 
@@ -232,6 +237,7 @@ const CFG=window.AMITY_CONFIG||{};
 const sb=(window.supabase&&CFG.url&&CFG.anonKey&&!CFG.url.includes('YOUR-'))?window.supabase.createClient(CFG.url,CFG.anonKey):null;
 const ACT={vh:'แอคทีฟมาก',h:'แอคทีฟ',m:'ค่อนข้างแอคทีฟ',l:'นานๆ ครั้ง'};
 const ROLE={solo:'Solo',leader:'หัวหน้าทีม',member:'สมาชิกทีม'};
+const TROOP={tank:'แทงค์',spear:'หอก',archer:'ธนู',cav:'ม้า'};
 const EXP={e1:'น้อยกว่า 1 เดือน',e2:'1–6 เดือน',e3:'6–12 เดือน',e4:'มากกว่า 1 ปี'};
 const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const oth=x=>x==='other'?'อื่นๆ':(x||'');
@@ -285,25 +291,28 @@ function renderApps(){
   if(keep&&servers.some(s=>s.id===keep))sel.value=keep;
   const sid=sel.value,s=servers.find(x=>x.id===sid),cap=s?.cap||40;
   const all=apps.filter(a=>a.server_id===sid).sort((a,b)=>(b.digger-a.digger)||(new Date(a.created_at)-new Date(b.created_at)));
-  const q=$('fQ').value.trim().toLowerCase(),fa=$('fAct').value,fr=$('fRole').value,fd=$('fDig').value;
-  rows=all.filter(a=>(!q||[a.name,a.uid,a.team].some(x=>(x||'').toLowerCase().includes(q)))&&(!fa||a.act===fa)&&(!fr||a.role===fr)&&(!fd||String(+a.digger)===fd));
+  const q=$('fQ').value.trim().toLowerCase(),ft=$('fTroop').value,fa=$('fAct').value,fr=$('fRole').value,fd=$('fDig').value;
+  rows=all.filter(a=>(!q||[a.name,a.uid,a.team].some(x=>(x||'').toLowerCase().includes(q)))&&(!ft||a.troop===ft)&&(!fa||a.act===fa)&&(!fr||a.role===fr)&&(!fd||String(+a.digger)===fd));
+  const tc=k=>all.filter(a=>a.troop===k).length;
+  $('aTroops').textContent=`สายทหาร: แทงค์ ${tc('tank')} · หอก ${tc('spear')} · ธนู ${tc('archer')} · ม้า ${tc('cav')}`+(all.some(a=>!a.troop)?` · ไม่ระบุ ${all.filter(a=>!a.troop).length}`:'');
   $('aStats').innerHTML=[['ผู้สมัคร',all.length],['DIGGER',all.filter(a=>a.digger).length],[`ล็อบบี้ (${cap} คน)`,Math.ceil(all.length/cap)],['ทีม',new Set(all.filter(a=>a.role==='leader').map(a=>a.team)).size]].map(([a,b])=>`<div><b>${esc(b)}</b><small>${esc(a)}</small></div>`).join('');
   $('aRows').innerHTML=rows.map((a,i)=>`<tr><td>${i+1}</td><td><b>${esc(a.name)}</b><br><small>${esc(a.uid)}</small></td><td>${esc(oth(a.nation))}</td>
     <td><small>${esc(EXP[a.exp]||a.exp||'')}${a.history?'<br>'+esc(a.history):''}</small></td>
+    <td>${esc(TROOP[a.troop]||'-')}</td>
     <td><span class="badge">${esc(ACT[a.act]||'-')}</span>${a.digger?'<br><span class="badge">DIGGER</span>':''}</td>
     <td>${esc(ROLE[a.role]||'-')}${a.team?'<br><span class="badge">'+esc(a.team)+'</span>':''}</td>
     <td><small>${esc(oth(a.app))} ${esc(a.contact)}</small></td><td><small>${esc(a.memo)}</small></td><td><small>${esc(when(a.created_at))}</small></td>
     <td><button class="x" type="button" data-del="${esc(a.id)}">ลบ</button></td></tr>`).join('');
   $('aEmpty').textContent=all.length?'ไม่พบผู้สมัครตามตัวกรอง':'ยังไม่มีผู้สมัคร';$('aEmpty').classList.toggle('hide',rows.length>0);
 }
-['aSrv','fAct','fRole','fDig'].forEach(id=>$(id).addEventListener('change',renderApps));$('fQ').addEventListener('input',renderApps);
+['aSrv','fTroop','fAct','fRole','fDig'].forEach(id=>$(id).addEventListener('change',renderApps));$('fQ').addEventListener('input',renderApps);
 $('aRefresh').addEventListener('click',loadAll);
 $('aRows').addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(!d)return;
   if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='ยืนยัน?';setTimeout(()=>{d.dataset.sure='';d.textContent='ลบ'},3000);return}
   const {error}=await sb.from('applications').delete().eq('id',d.dataset.del);if(error)return status('ลบไม่สำเร็จ: '+error.message);apps=apps.filter(a=>a.id!==d.dataset.del);renderAll()});
 function csv(){const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
-  const head=['ชื่อในเกม','UID','ประเทศ','เล่นมาแล้ว','สหภาพก่อนหน้า','ออนไลน์','DIGGER','บทบาท','รหัสทีม','แอป','ติดต่อ','หมายเหตุ','ภาษา','สมัครเมื่อ'];
-  return '﻿'+[head.map(q).join(',')].concat(rows.map(a=>[a.name,a.uid,oth(a.nation),EXP[a.exp]||a.exp,a.history,ACT[a.act],a.digger?'Y':'',ROLE[a.role],a.team,oth(a.app),a.contact,a.memo,a.lang,when(a.created_at)].map(q).join(','))).join('\r\n')}
+  const head=['ชื่อในเกม','UID','ประเทศ','เล่นมาแล้ว','สหภาพก่อนหน้า','สายทหาร','ออนไลน์','DIGGER','บทบาท','รหัสทีม','แอป','ติดต่อ','หมายเหตุ','ภาษา','สมัครเมื่อ'];
+  return '﻿'+[head.map(q).join(',')].concat(rows.map(a=>[a.name,a.uid,oth(a.nation),EXP[a.exp]||a.exp,a.history,TROOP[a.troop]||'',ACT[a.act],a.digger?'Y':'',ROLE[a.role],a.team,oth(a.app),a.contact,a.memo,a.lang,when(a.created_at)].map(q).join(','))).join('\r\n')}
 $('aCsv').addEventListener('click',()=>{const b=new Blob([csv()],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download=`amity-${$('aSrv').value||'list'}.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)});
 $('aCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv().slice(1));$('aCopy').textContent='คัดลอกแล้ว ✓'}catch{$('aCopy').textContent='คัดลอกไม่ได้'}setTimeout(()=>$('aCopy').textContent='คัดลอก',2000)});
 
