@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amity · สมัครเข้าร่วม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&text=0123456789&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a war-camp recruiting desk in a pixel-art game: bold, sunny, a little heroic
+   IDEA: the union's muster board, nailed up in front of a fortress wall
+   PICTURE: a full-screen pixel scene — sky, pines, stone wall, watchtower, banners, three original chibi warriors
+   COLOUR and TYPE: sky blue and pine green scene, parchment panels with ink borders, gold buttons, banner orange; Pixelify Sans + Anuphan
+   LAYOUT: top bar → logo over the scene → parchment wizard panel; warriors stand at the sides, stack under 600px */
+:root{color-scheme:light dark;
+--bar:#2a2230;--panel:light-dark(#fbf3df,#2b2520);--soft:light-dark(#f3e6c8,#362e27);
+--ink:light-dark(#2a2230,#f4ead6);--muted:light-dark(#76664f,#bcae95);--line:light-dark(#d9c7a2,#4d4236);--edge:#2a2230;
+--or:#f0a92a;--or2:#c98512;--red:#c9483b;--orS:light-dark(#fff2cc,#43361c);--ok:light-dark(#e4f3da,#20331c);--bad:light-dark(#fbe0da,#3f201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#9fd3ef;color:var(--ink);font:16px/1.55 Anuphan,"Noto Sans KR","Noto Sans SC","PingFang SC","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+.scene{position:fixed;inset:0;z-index:-1;background:#bfe4f3}
+.scene svg{width:100%;height:100%;display:block;image-rendering:pixelated}
+:root[data-theme=dark] .scene{filter:brightness(.55) saturate(.9) hue-rotate(-10deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .scene{filter:brightness(.55) saturate(.9) hue-rotate(-10deg)}}
+.bar{background:rgba(42,34,48,.92);color:#fff;position:sticky;top:0;z-index:5;border-bottom:4px solid #120e16}
+.bar .in{max-width:1000px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font:700 20px "Pixelify Sans",sans-serif;letter-spacing:.1em;margin-right:auto;color:var(--or)}
+.brand i{width:24px;height:24px;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;letter-spacing:0;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3)}
+.tabs{display:flex;gap:2px}
+.tabs button{background:none;border:0;color:#d9d0e0;font:500 15px Anuphan,sans-serif;min-height:44px;padding:0 12px;cursor:pointer;border-bottom:4px solid transparent}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--or)}
+.lang select{background:#3a3042;color:#fff;border:2px solid #120e16;font:15px Anuphan,sans-serif;min-height:40px;padding:0 8px}
+.hero{padding:28px 16px 24px;text-align:center;min-height:min(58vh,540px)}
+.logo{display:inline-block;font:700 clamp(46px,10vw,78px)/1 "Pixelify Sans",sans-serif;letter-spacing:.06em;color:#ffd35a;
+text-shadow:0 4px 0 #c97a12,4px 0 0 #2a2230,-4px 0 0 #2a2230,0 -4px 0 #2a2230,0 8px 0 #2a2230,4px 4px 0 #2a2230,-4px 4px 0 #2a2230,4px -4px 0 #2a2230,-4px -4px 0 #2a2230,0 12px 0 rgba(0,0,0,.2)}
+.hero h1{font:600 clamp(20px,3.4vw,26px)/1.2 Anuphan,sans-serif;margin:18px auto 4px;display:table;background:var(--edge);color:#fff;padding:4px 14px}
+.hero p{margin:8px auto 0;color:#2a2230;font-weight:500;max-width:58ch;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.nat{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.nat span{font:500 12px "Press Start 2P","Pixelify Sans",sans-serif;background:#fbf3df;color:#2a2230;border:2px solid #2a2230;padding:0 6px}
+main{max-width:720px;margin:0 auto 30px;padding:0 14px}
+.panel{background:var(--panel);border:4px solid var(--edge);box-shadow:6px 6px 0 rgba(20,14,24,.45);padding:22px;margin-bottom:18px;position:relative}
+.panel::before{content:"";position:absolute;inset:4px;border:2px solid var(--line);pointer-events:none}
+h2{font:600 22px/1.25 Anuphan,sans-serif;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:20px;counter-reset:s}
+.rail div{font-size:13px;color:var(--muted);padding:6px 8px;background:var(--soft);border:2px solid var(--line);counter-increment:s}
+.rail div::before{content:counter(s);font:400 12px "Press Start 2P","Pixelify Sans",sans-serif;margin-right:6px}
+.rail .on{color:#2a2230;font-weight:600;background:var(--or);border-color:var(--edge)}.rail .done{color:var(--ink);border-color:var(--edge)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;position:relative}
+.pg{position:relative;border:3px solid var(--edge);cursor:pointer;background:#fffaf0;color:#2a2230;text-align:center;box-shadow:4px 4px 0 rgba(42,34,48,.25)}
+.pg input{position:absolute;opacity:0;pointer-events:none}
+.pg .m{background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:5px}
+.pg .d{font:400 34px/1.2 "Press Start 2P","Pixelify Sans",sans-serif;padding:12px 0 2px}
+.pg small{display:block;color:#76664f;font-size:13px;padding:0 8px 12px}
+.pg .ck{position:absolute;top:34px;right:6px;font-size:12px;background:#d8f0c8;border:2px solid var(--edge);padding:0 6px}
+.pg:has(input:checked){background:#fff2cc;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--or2)}
+.pg:has(input:checked) .m{background:var(--or);color:#2a2230}
+.pg:has(input:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+.note{border:2px solid var(--or2);background:var(--orS);padding:10px 14px;font-size:14px;margin:16px 0 0;position:relative}
+.note b{display:block}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lbl{display:block;font-weight:500;margin:16px 0 6px;font-size:15px}
+.req{color:var(--red)}
+input[type=text],input[type=number],input[type=date],select.f,textarea{width:100%;font:16px Anuphan,sans-serif;padding:9px 12px;min-height:46px;background:light-dark(#fffdf6,#1f1a16);color:var(--ink);border:3px solid var(--edge);border-radius:0;position:relative}
+input:focus,select.f:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px var(--or)}
+textarea{min-height:84px;resize:vertical}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative}
+.seg label{position:relative;padding:10px;cursor:pointer;border:3px solid var(--edge);background:light-dark(#fffdf6,#1f1a16);min-height:64px}
+.seg input,.rl input{position:absolute;opacity:0;pointer-events:none}
+.seg b,.rl b{display:block;font-weight:600;font-size:15px}.seg small,.rl small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.meter{display:flex;gap:3px;margin-bottom:7px}.meter i{width:10px;height:10px;background:var(--line)}.meter i.on{background:var(--red)}
+.seg label:has(input:checked),.rl:has(input:checked){background:var(--orS);box-shadow:inset 0 0 0 3px var(--or)}
+.seg label:has(input:focus-visible),.rl:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.sw{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border:3px dashed var(--edge);cursor:pointer;position:relative;background:light-dark(#eef6e2,#1e2a1b)}
+.sw input{position:absolute;opacity:0}
+.sw .tg{flex:none;width:48px;height:26px;background:var(--line);border:3px solid var(--edge);position:relative}
+.sw .tg::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border:2px solid var(--edge)}
+.sw:has(input:checked) .tg{background:#6aa84f}.sw:has(input:checked) .tg::after{left:24px}
+.sw:has(input:focus-visible){outline:3px solid var(--red)}
+.sw b{display:block;font-weight:600}.sw small{color:var(--muted);font-size:13px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
+.rl{position:relative;border:3px solid var(--edge);padding:12px;cursor:pointer;background:light-dark(#fffdf6,#1f1a16)}
+.row{display:flex;gap:8px;flex-wrap:wrap;position:relative}.row>*{flex:1 1 180px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:3px dotted var(--line);position:relative}
+.btn{font:600 16px Anuphan,sans-serif;min-height:46px;padding:8px 22px;border:3px solid var(--edge);background:var(--or);color:#2a2230;cursor:pointer;box-shadow:inset -4px -4px 0 var(--or2),3px 3px 0 rgba(42,34,48,.35)}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translate(2px,2px);box-shadow:inset -4px -4px 0 var(--or2)}
+.btn.ghost{background:light-dark(#fffdf6,#1f1a16);color:var(--ink);box-shadow:inset -3px -3px 0 var(--line)}
+.btn.dark{background:var(--red);color:#fff;box-shadow:inset -4px -4px 0 #8f2c22,3px 3px 0 rgba(42,34,48,.35)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:38px;padding:4px 14px;font-size:14px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--soft);border:2px solid var(--line);padding:12px 14px;font-size:14px;margin-top:16px;position:relative}
+.sum dt{color:var(--muted)}.sum dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.msg{padding:12px 14px;border:3px solid var(--edge);margin-top:14px;font-size:15px;position:relative}
+.msg.ok{background:var(--ok)}.msg.err{background:var(--bad)}
+.code{font:700 20px "Press Start 2P","Pixelify Sans",monospace;font-synthesis:none;letter-spacing:.18em;background:#fff2cc;color:#2a2230;border:3px dashed var(--edge);padding:0 10px;display:inline-block}
+.list{display:grid;gap:10px;position:relative}
+.it{display:flex;gap:14px;align-items:center;border:3px solid var(--edge);background:light-dark(#fffdf6,#1f1a16);padding:10px 12px;flex-wrap:wrap}
+.it .dt{flex:none;width:58px;text-align:center;border:3px solid var(--edge);background:#fffaf0;color:#2a2230}
+.it .dt span{display:block;background:var(--red);color:#fff;font-size:11px;padding:2px}
+.it .dt b{display:block;font:400 17px/1.6 "Press Start 2P","Pixelify Sans",sans-serif}
+.it .tx{flex:1 1 200px}.it .tx b{display:block}.it .tx small{color:var(--muted);font-size:13px}
+.it .ac{display:flex;gap:6px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0;position:relative}
+.stats div{border:3px solid var(--edge);background:light-dark(#fffdf6,#1f1a16);padding:8px 12px}
+.stats b{display:block;font:400 22px/1.4 "Press Start 2P","Pixelify Sans",sans-serif}.stats small{font-size:12px;color:var(--muted)}
+.tbl{overflow-x:auto;position:relative}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:2px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--muted);white-space:nowrap}
+td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-height:32px}
+.badge{display:inline-block;font-size:12px;padding:0 6px;background:var(--soft);border:2px solid var(--line);white-space:nowrap}
+.foot{text-align:center;font-size:13px;margin:10px auto 30px;background:rgba(42,34,48,.85);color:#f4ead6;display:table;padding:4px 12px}
+.mini{display:none}
+.hide{display:none!important}
+@media(max-width:600px){.g2,.roles{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.rail div{font-size:11px;padding:4px;overflow-wrap:anywhere}.mini{display:block;width:230px;margin:14px auto 0}.mini svg{width:100%;height:auto;display:block}.brand{margin-right:0;flex:1}.tabs{order:3;width:100%;overflow-x:auto}}
+@media(prefers-reduced-motion:no-preference){.step{animation:in .2s steps(4)}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.scene .flag{animation:wave 1.2s steps(2) infinite}@keyframes wave{50%{transform:skewY(6deg)}}}
+</style>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="scene"></div>
+<div class="bar"><div class="in">
+  <div class="brand"><i>A</i>AMITY</div>
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-view="reg" data-i="tReg"></button>
+    <button type="button" role="tab" data-view="mine" data-i="mineT"></button>
+  </nav>
+  <label class="lang"><select id="langSel" aria-label="Language">
+    <option value="id">Bahasa Indonesia</option><option value="en">English</option><option value="ko">한국어</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="zh">中文</option>
+  </select></label>
+</div></div>
+
+<section class="hero"><div class="in">
+  <div class="logo">AMITY</div>
+  <h1 data-i="hero"></h1>
+  <p data-i="tag"></p>
+  <div class="nat"><span>KR</span><span>ID</span><span>CN</span><span>JP</span><span>TH</span><span>VN</span><span>MY</span><span>SG</span><span>PH</span><span>TW</span></div>
+</div></section>
+
+<main>
+<div id="status" class="panel hide"><p class="sub" id="statusTxt" style="margin:0"></p></div>
+
+<section id="v-reg" class="panel">
+  <div class="rail" id="rail"><div data-i="s1"></div><div data-i="s2"></div><div data-i="s3"></div><div data-i="s4"></div></div>
+  <form id="form" novalidate>
+  <div class="step" data-step="1">
+    <h2 data-i="pickT"></h2><p class="sub" data-i="pickS"></p>
+    <div class="cal" id="cal"></div>
+  </div>
+  <div class="step hide" data-step="2">
+    <h2 data-i="histT"></h2><p class="sub" id="srvLine"></p>
+    <div class="g2">
+      <div><label class="lbl" for="name"><span data-i="name"></span>&nbsp;<span class="req">*</span></label><input type="text" id="name" maxlength="40" data-ip="nameP" autocomplete="off"></div>
+      <div><label class="lbl" for="uid">UID&nbsp;<span class="req">*</span></label><input type="text" id="uid" inputmode="numeric" maxlength="20" data-ip="uidP" autocomplete="off"><div class="hint" data-i="uidH"></div></div>
+      <div><label class="lbl" for="nation" data-i="nation"></label><select class="f" id="nation"></select></div>
+      <div><label class="lbl" for="exp" data-i="exp"></label><select class="f" id="exp"></select></div>
+    </div>
+    <label class="lbl" for="history" data-i="prev"></label><input type="text" id="history" maxlength="120" data-ip="prevP">
+  </div>
+  <div class="step hide" data-step="3">
+    <h2 data-i="playT"></h2>
+    <label class="lbl"><span data-i="actQ"></span>&nbsp;<span class="req">*</span></label>
+    <div class="seg" id="actSeg"></div>
+    <label class="sw"><input type="checkbox" id="digger"><span class="tg"></span><span><b data-i="dig"></b><small data-i="digD"></small></span></label>
+    <label class="lbl" data-i="roleQ"></label>
+    <div class="roles" id="roles"></div>
+    <div id="teamBox" class="hide"><label class="lbl" for="team"><span data-i="team"></span>&nbsp;<span class="req">*</span></label><input type="text" id="team" maxlength="6" data-ip="teamP" style="text-transform:uppercase"></div>
+  </div>
+  <div class="step hide" data-step="4">
+    <h2 data-i="contT"></h2>
+    <label class="lbl" for="app" data-i="cont"></label>
+    <div class="row"><select class="f" id="app"></select><input type="text" id="contact" maxlength="60" data-ip="contP"></div>
+    <div class="hint" data-i="contH"></div>
+    <label class="lbl" for="memo" data-i="memo"></label><textarea id="memo" maxlength="400" data-ip="memoP"></textarea>
+    <dl class="sum" id="sum"></dl>
+  </div>
+  <div id="formMsg"></div>
+  <div class="nav">
+    <button class="btn ghost" type="button" id="prevB" data-i="backB"></button>
+    <button class="btn" type="button" id="nextB" data-i="next"></button>
+    <button class="btn hide" type="submit" id="submit"></button>
+  </div>
+  </form>
+</section>
+
+<section id="v-mine" class="panel hide">
+  <h2 data-i="mineT"></h2><p class="sub" data-i="mineS"></p>
+  <div class="list" id="mineList"></div>
+  <h2 style="margin-top:22px;font-size:18px" data-i="lookT"></h2>
+  <form class="row" id="lookForm" novalidate style="margin-top:8px">
+    <input type="text" id="lkUid" inputmode="numeric" maxlength="20" placeholder="UID" aria-label="UID">
+    <input type="text" id="lkCode" inputmode="numeric" maxlength="6" data-ip="code" data-ia="code">
+    <button class="btn dark" type="submit" style="flex:0 1 auto" data-i="look"></button>
+  </form>
+  <div id="lookMsg"></div>
+</section>
+</main>
+<script>
+{
+const L={
+th:{loc:'th-TH',tag:'หนึ่งยูเนียน สิบประเทศ · เล่นด้วยกัน สนุกด้วยกัน',pickT:'เลือกเซิร์ฟเวอร์',pickS:'เลือกเซิร์ฟเวอร์ที่คุณต้องการเข้าร่วม',none:'ยังไม่มีเซิร์ฟเวอร์เปิดรับสมัคร',open:'เปิดรับสมัคร',closed:'ปิดรับสมัคร',applied:'✓ คุณสมัครแล้ว',choose:'เลือก',edit:'แก้ไข',change:'เปลี่ยนเซิร์ฟเวอร์',days:'ประมาณ {n} วัน',starts:'เริ่ม {d} · ประมาณ {n} วัน',
+formT:'สมัครเข้าร่วมเซิร์ฟเวอร์',formE:'แก้ไขการสมัคร',n1:'การสมัครไม่ได้รับประกันว่าจะได้ล็อบบี้',n2:'แต่ละล็อบบี้มี {n} คน ถ้าผู้สมัครเกิน คนที่เหลือจะเข้ารายชื่อรอสำหรับเซิร์ฟเวอร์ถัดไป',n3:'ถ้าคุณตั้งใจเล่นเป็น DIGGER คุณได้ล็อบบี้แน่นอน ติ๊กช่อง DIGGER ด้านล่าง',
+name:'ชื่อในเกม',nameP:'เช่น เมาทัพ เมายับ เมาคับ',uidP:'เช่น 12345678',uidH:'ดูได้ที่โปรไฟล์ในเกม',histT:'ประวัติผู้เล่น',nation:'ประเทศ',exp:'เล่นมาแล้ว',e1:'น้อยกว่า 1 เดือน',e2:'1–6 เดือน',e3:'6–12 เดือน',e4:'มากกว่า 1 ปี',prev:'เคยเล่นอยู่สหภาพไหนมาก่อน (ไม่บังคับ)',prevP:'เช่น อนุบาลหมีน้อย',sel:'— เลือก —',other:'อื่นๆ',
+playT:'การเล่นในเซิร์ฟเวอร์นี้',actQ:'คุณจะออนไลน์บ่อยแค่ไหน?',vh:'แอคทีฟมาก',vhD:'ออนไลน์เกือบทั้งวัน ร่วมทุกสงครามและกิจกรรม',h:'แอคทีฟ',hD:'ออนไลน์ทุกวันสม่ำเสมอ',m:'ค่อนข้างแอคทีฟ',mD:'ออนไลน์วันละหลายครั้ง',l:'นานๆ ครั้ง',lD:'ออนไลน์ได้เป็นบางครั้ง',dig:'ฉันเล่นเป็น DIGGER',digD:'DIGGER ได้ล็อบบี้แน่นอน',
+roleQ:'สมัครในฐานะ',solo:'Solo',soloD:'เล่นคนเดียว ไม่มีทีม',leader:'หัวหน้าทีม',leaderD:'ฉันพาเพื่อนมาด้วย',member:'สมาชิกทีม',memberD:'ฉันมีรหัสทีมจากหัวหน้าทีม',team:'รหัสทีม',teamP:'เช่น K7Q2XM',
+contT:'การติดต่อ',cont:'ช่องทางติดต่อ (ไม่บังคับ)',app:'— เลือกแอป —',contP:'ID / เบอร์โทร / ชื่อผู้ใช้',contH:'เพื่อให้แอดมินติดต่อคุณได้',memo:'หมายเหตุถึงแอดมิน (ไม่บังคับ)',memoP:'เช่น เล่นได้เฉพาะตอนกลางคืน',submit:'ส่งใบสมัคร',save:'บันทึกการแก้ไข',cancel:'ยกเลิกการสมัครเซิร์ฟเวอร์นี้',
+eName:'กรุณากรอกชื่อในเกม',eUid:'UID ต้องเป็นตัวเลข 4–20 หลัก',eAct:'กรุณาเลือกความถี่ในการออนไลน์',eTeam:'รหัสทีมต้องมี 6 ตัวอักษร',eConn:'ยังเชื่อมต่อระบบไม่ได้ กรุณาเปิดหน้านี้ใน claude.ai ขณะลงชื่อเข้าใช้',okL:'ส่งใบสมัครแล้ว! รหัสทีมของคุณคือ',okL2:'ส่งรหัสนี้ให้เพื่อนในทีมเพื่อใช้สมัคร',ok:'ส่งใบสมัครแล้ว! แอดมินจะแจ้งล็อบบี้ให้คุณโดยตรง',fail:'บันทึกไม่สำเร็จ:',
+mineT:'การสมัครของฉัน',mineS:'การจัดล็อบบี้เป็นความลับ แอดมินจะแจ้งล็อบบี้ให้คุณโดยตรง',mineN:'คุณยังไม่ได้สมัครเซิร์ฟเวอร์ใด',
+admT:'แอดมิน · ผู้สมัคร',copy:'คัดลอก CSV',copied:'คัดลอกแล้ว ✓',copyF:'คัดลอกไม่ได้',stA:'ผู้สมัคร',stL:'ล็อบบี้ที่ต้องใช้',cols:['#','ชื่อ / UID','ประวัติ','ออนไลน์','บทบาท','ติดต่อ','หมายเหตุ',''],noApps:'ยังไม่มีผู้สมัคร',del:'ลบ',sure:'ยืนยัน?',srvT:'จัดการเซิร์ฟเวอร์',apps:'ผู้สมัคร {n} คน',per:'{n} คน/ล็อบบี้',start:'วันเริ่ม',ndays:'จำนวนวัน',cap:'คนต่อล็อบบี้',add:'+ เพิ่มเซิร์ฟเวอร์',eDate:'กรุณาเลือกวันเริ่ม',eDup:'มีเซิร์ฟเวอร์วันนี้แล้ว',noSrv:'ยังไม่มีเซิร์ฟเวอร์',reopen:'เปิด',close:'ปิด',
+foot:'ข้อมูลผู้สมัครดูได้เฉพาะแอดมินเท่านั้น',adminOnly:'ส่วนนี้สำหรับแอดมินเท่านั้น',connecting:'กำลังเชื่อมต่อ…',signIn:'ต้องลงชื่อเข้าใช้ claude.ai ก่อนจึงจะสมัครได้',openIn:'เปิดหน้านี้ใน claude.ai เพื่อสมัคร',err:'เกิดข้อผิดพลาด:'},
+en:{loc:'en-GB',tag:'One union, ten nations · Play together, have fun together',pickT:'Choose a server',pickS:'Pick the server you want to join',none:'No servers are open for registration yet',open:'Open for registration',closed:'Registration closed',applied:'✓ You have registered',choose:'Choose',edit:'Edit',change:'Change server',days:'about {n} days',starts:'Starts {d} · about {n} days',
+formT:'Register for this server',formE:'Edit your registration',n1:'Registering does not guarantee a lobby spot',n2:'Each lobby holds {n} players. Extra applicants go on the waiting list for the next server.',n3:'Planning to play as a DIGGER? You are guaranteed a lobby — tick the DIGGER box below.',
+name:'In-game name',nameP:'e.g. RedDragon',uidP:'e.g. 12345678',uidH:'Shown on your in-game profile',histT:'Player background',nation:'Country',exp:'Playing for',e1:'Under 1 month',e2:'1–6 months',e3:'6–12 months',e4:'Over 1 year',prev:'Previous unions / servers (optional)',prevP:'e.g. S12 union Phoenix',sel:'— Select —',other:'Other',
+playT:'Playing on this server',actQ:'How often will you be online?',vh:'Very active',vhD:'Online most of the day, joins every war and event',h:'Active',hD:'Online every day, consistently',m:'Fairly active',mD:'Online several times a day',l:'Occasional',lD:'Online now and then',dig:'I play as a DIGGER',digD:'DIGGERs are guaranteed a lobby',
+roleQ:'Registering as',solo:'Solo',soloD:'Playing alone, no team',leader:'Team leader',leaderD:'I am bringing friends',member:'Team member',memberD:'I have a team code from my leader',team:'Team code',teamP:'e.g. K7Q2XM',
+contT:'Contact',cont:'Contact app (optional)',app:'— Select app —',contP:'ID / phone / username',contH:'So the admins can reach you',memo:'Note to admins (optional)',memoP:'e.g. I can only play at night',submit:'Submit registration',save:'Save changes',cancel:'Withdraw from this server',
+eName:'Please enter your in-game name',eUid:'UID must be 4–20 digits',eAct:'Please choose how often you will be online',eTeam:'Team code must be 6 characters',eConn:'Not connected. Open this page in claude.ai while signed in.',okL:'Registered! Your team code is',okL2:'Send this code to your teammates so they can register',ok:'Registered! The admins will tell you your lobby directly.',fail:'Could not save:',
+mineT:'My registrations',mineS:'Lobby assignments are kept secret; the admins will tell you directly.',mineN:'You have not registered for any server yet',
+admT:'Admin · Applicants',copy:'Copy CSV',copied:'Copied ✓',copyF:'Could not copy',stA:'Applicants',stL:'Lobbies needed',cols:['#','Name / UID','Background','Online','Role','Contact','Note',''],noApps:'No applicants yet',del:'Delete',sure:'Sure?',srvT:'Manage servers',apps:'{n} applicants',per:'{n} per lobby',start:'Start date',ndays:'Days',cap:'Players per lobby',add:'+ Add server',eDate:'Please choose a start date',eDup:'A server already starts on this date',noSrv:'No servers yet',reopen:'Open',close:'Close',
+foot:'Applicant data is visible to admins only',adminOnly:'This section is for admins only',connecting:'Connecting…',signIn:'Please sign in to claude.ai to register',openIn:'Open this page in claude.ai to register',err:'Something went wrong:'},
+id:{loc:'id-ID',tag:'Satu union, sepuluh negara · Main bersama, seru bersama',pickT:'Pilih server',pickS:'Pilih server yang ingin kamu ikuti',none:'Belum ada server yang dibuka',open:'Pendaftaran dibuka',closed:'Pendaftaran ditutup',applied:'✓ Kamu sudah daftar',choose:'Pilih',edit:'Ubah',change:'Ganti server',days:'sekitar {n} hari',starts:'Mulai {d} · sekitar {n} hari',
+formT:'Daftar ke server ini',formE:'Ubah pendaftaran',n1:'Mendaftar tidak menjamin dapat lobi',n2:'Setiap lobi berisi {n} pemain. Pendaftar lebih masuk daftar tunggu untuk server berikutnya.',n3:'Mau main sebagai DIGGER? Kamu pasti dapat lobi — centang kotak DIGGER di bawah.',
+name:'Nama dalam game',nameP:'mis. NagaMerah',uidP:'mis. 12345678',uidH:'Lihat di profil dalam game',histT:'Latar belakang pemain',nation:'Negara',exp:'Sudah main',e1:'Kurang dari 1 bulan',e2:'1–6 bulan',e3:'6–12 bulan',e4:'Lebih dari 1 tahun',prev:'Union / server sebelumnya (opsional)',prevP:'mis. S12 union Phoenix',sel:'— Pilih —',other:'Lainnya',
+playT:'Bermain di server ini',actQ:'Seberapa sering kamu online?',vh:'Sangat aktif',vhD:'Online hampir seharian, ikut semua perang dan event',h:'Aktif',hD:'Online setiap hari secara rutin',m:'Cukup aktif',mD:'Online beberapa kali sehari',l:'Kadang-kadang',lD:'Online sesekali',dig:'Saya main sebagai DIGGER',digD:'DIGGER pasti dapat lobi',
+roleQ:'Mendaftar sebagai',solo:'Solo',soloD:'Main sendiri, tanpa tim',leader:'Ketua tim',leaderD:'Saya membawa teman',member:'Anggota tim',memberD:'Saya punya kode tim dari ketua',team:'Kode tim',teamP:'mis. K7Q2XM',
+contT:'Kontak',cont:'Aplikasi kontak (opsional)',app:'— Pilih aplikasi —',contP:'ID / nomor / username',contH:'Agar admin bisa menghubungimu',memo:'Catatan untuk admin (opsional)',memoP:'mis. Hanya bisa main malam hari',submit:'Kirim pendaftaran',save:'Simpan perubahan',cancel:'Batalkan pendaftaran server ini',
+eName:'Masukkan nama dalam game',eUid:'UID harus 4–20 angka',eAct:'Pilih seberapa sering kamu online',eTeam:'Kode tim harus 6 karakter',eConn:'Belum terhubung. Buka halaman ini di claude.ai dalam keadaan masuk.',okL:'Terdaftar! Kode timmu adalah',okL2:'Kirim kode ini ke teman setim untuk mendaftar',ok:'Terdaftar! Admin akan memberitahu lobimu langsung.',fail:'Gagal menyimpan:',
+mineT:'Pendaftaranku',mineS:'Pembagian lobi dirahasiakan; admin akan memberitahu langsung.',mineN:'Kamu belum mendaftar ke server mana pun',
+admT:'Admin · Pendaftar',copy:'Salin CSV',copied:'Tersalin ✓',copyF:'Gagal menyalin',stA:'Pendaftar',stL:'Lobi dibutuhkan',cols:['#','Nama / UID','Latar','Online','Peran','Kontak','Catatan',''],noApps:'Belum ada pendaftar',del:'Hapus',sure:'Yakin?',srvT:'Kelola server',apps:'{n} pendaftar',per:'{n} per lobi',start:'Tanggal mulai',ndays:'Hari',cap:'Pemain per lobi',add:'+ Tambah server',eDate:'Pilih tanggal mulai',eDup:'Sudah ada server di tanggal ini',noSrv:'Belum ada server',reopen:'Buka',close:'Tutup',
+foot:'Data pendaftar hanya bisa dilihat admin',adminOnly:'Bagian ini khusus admin',connecting:'Menghubungkan…',signIn:'Masuk ke claude.ai untuk mendaftar',openIn:'Buka halaman ini di claude.ai untuk mendaftar',err:'Terjadi kesalahan:'},
+ko:{loc:'ko-KR',tag:'하나의 유니언, 열 개의 나라 · 함께 플레이, 함께 즐겁게',pickT:'서버 선택',pickS:'참여할 서버를 선택하세요',none:'아직 모집 중인 서버가 없습니다',open:'모집 중',closed:'모집 마감',applied:'✓ 신청 완료',choose:'선택',edit:'수정',change:'서버 변경',days:'약 {n}일',starts:'{d} 시작 · 약 {n}일',
+formT:'서버 참가 신청',formE:'신청 수정',n1:'신청한다고 로비가 보장되지는 않습니다',n2:'로비당 {n}명입니다. 초과 인원은 다음 서버 대기자 명단에 올라갑니다.',n3:'DIGGER로 플레이할 예정이라면 로비가 100% 보장됩니다. 아래 DIGGER를 체크하세요.',
+name:'게임 내 닉네임',nameP:'예: 붉은용',uidP:'예: 12345678',uidH:'게임 내 프로필에서 확인',histT:'플레이어 정보',nation:'국가',exp:'플레이 기간',e1:'1개월 미만',e2:'1–6개월',e3:'6–12개월',e4:'1년 이상',prev:'이전 유니언 / 서버 (선택)',prevP:'예: S12 유니언 Phoenix',sel:'— 선택 —',other:'기타',
+playT:'이 서버에서의 플레이',actQ:'얼마나 자주 접속하나요?',vh:'매우 활발',vhD:'거의 하루 종일 접속, 모든 전쟁과 이벤트 참여',h:'활발',hD:'매일 꾸준히 접속',m:'보통',mD:'하루에 여러 번 접속',l:'가끔',lD:'가끔 접속',dig:'DIGGER로 플레이합니다',digD:'DIGGER는 로비 보장',
+roleQ:'신청 유형',solo:'솔로',soloD:'혼자 플레이, 팀 없음',leader:'팀 리더',leaderD:'친구를 데려옵니다',member:'팀원',memberD:'리더에게 받은 팀 코드가 있습니다',team:'팀 코드',teamP:'예: K7Q2XM',
+contT:'연락처',cont:'연락 앱 (선택)',app:'— 앱 선택 —',contP:'ID / 전화번호 / 사용자명',contH:'관리자가 연락할 수 있도록',memo:'관리자에게 메모 (선택)',memoP:'예: 밤에만 플레이 가능',submit:'신청서 제출',save:'수정 저장',cancel:'이 서버 신청 취소',
+eName:'게임 닉네임을 입력하세요',eUid:'UID는 4–20자리 숫자여야 합니다',eAct:'접속 빈도를 선택하세요',eTeam:'팀 코드는 6자입니다',eConn:'연결되지 않았습니다. 로그인한 상태로 claude.ai에서 열어주세요.',okL:'신청 완료! 팀 코드:',okL2:'팀원에게 이 코드를 보내 신청하게 하세요',ok:'신청 완료! 관리자가 로비를 직접 알려드립니다.',fail:'저장 실패:',
+mineT:'내 신청',mineS:'로비 배정은 비공개이며 관리자가 직접 알려드립니다.',mineN:'아직 신청한 서버가 없습니다',
+admT:'관리자 · 신청자',copy:'CSV 복사',copied:'복사됨 ✓',copyF:'복사 실패',stA:'신청자',stL:'필요 로비',cols:['#','닉네임 / UID','정보','접속','역할','연락처','메모',''],noApps:'아직 신청자가 없습니다',del:'삭제',sure:'확인?',srvT:'서버 관리',apps:'신청자 {n}명',per:'로비당 {n}명',start:'시작일',ndays:'일수',cap:'로비당 인원',add:'+ 서버 추가',eDate:'시작일을 선택하세요',eDup:'이 날짜에 이미 서버가 있습니다',noSrv:'서버가 없습니다',reopen:'열기',close:'닫기',
+foot:'신청자 정보는 관리자만 볼 수 있습니다',adminOnly:'관리자 전용입니다',connecting:'연결 중…',signIn:'신청하려면 claude.ai에 로그인하세요',openIn:'claude.ai에서 이 페이지를 열어 신청하세요',err:'오류:'},
+vi:{loc:'vi-VN',tag:'Một liên minh, mười quốc gia · Cùng chơi, cùng vui',pickT:'Chọn máy chủ',pickS:'Chọn máy chủ bạn muốn tham gia',none:'Chưa có máy chủ nào mở đăng ký',open:'Đang mở đăng ký',closed:'Đã đóng đăng ký',applied:'✓ Bạn đã đăng ký',choose:'Chọn',edit:'Sửa',change:'Đổi máy chủ',days:'khoảng {n} ngày',starts:'Bắt đầu {d} · khoảng {n} ngày',
+formT:'Đăng ký tham gia máy chủ',formE:'Sửa đăng ký',n1:'Đăng ký không đảm bảo có chỗ trong sảnh',n2:'Mỗi sảnh có {n} người. Người đăng ký dư sẽ vào danh sách chờ cho máy chủ tiếp theo.',n3:'Nếu bạn chơi DIGGER, bạn chắc chắn có sảnh — hãy tích ô DIGGER bên dưới.',
+name:'Tên trong game',nameP:'vd. RồngĐỏ',uidP:'vd. 12345678',uidH:'Xem trong hồ sơ game',histT:'Thông tin người chơi',nation:'Quốc gia',exp:'Đã chơi',e1:'Dưới 1 tháng',e2:'1–6 tháng',e3:'6–12 tháng',e4:'Trên 1 năm',prev:'Liên minh / máy chủ trước đây (không bắt buộc)',prevP:'vd. S12 liên minh Phoenix',sel:'— Chọn —',other:'Khác',
+playT:'Chơi ở máy chủ này',actQ:'Bạn sẽ online thường xuyên thế nào?',vh:'Rất tích cực',vhD:'Online gần cả ngày, tham gia mọi trận chiến và sự kiện',h:'Tích cực',hD:'Online đều đặn mỗi ngày',m:'Khá tích cực',mD:'Online vài lần mỗi ngày',l:'Thỉnh thoảng',lD:'Online lúc có thời gian',dig:'Tôi chơi DIGGER',digD:'DIGGER chắc chắn có sảnh',
+roleQ:'Đăng ký với vai trò',solo:'Solo',soloD:'Chơi một mình, không đội',leader:'Trưởng nhóm',leaderD:'Tôi dẫn bạn bè theo',member:'Thành viên nhóm',memberD:'Tôi có mã nhóm từ trưởng nhóm',team:'Mã nhóm',teamP:'vd. K7Q2XM',
+contT:'Liên hệ',cont:'Ứng dụng liên hệ (không bắt buộc)',app:'— Chọn ứng dụng —',contP:'ID / số điện thoại / tên người dùng',contH:'Để admin liên hệ với bạn',memo:'Ghi chú cho admin (không bắt buộc)',memoP:'vd. Chỉ chơi được buổi tối',submit:'Gửi đăng ký',save:'Lưu thay đổi',cancel:'Huỷ đăng ký máy chủ này',
+eName:'Vui lòng nhập tên trong game',eUid:'UID phải gồm 4–20 chữ số',eAct:'Vui lòng chọn mức độ online',eTeam:'Mã nhóm phải có 6 ký tự',eConn:'Chưa kết nối. Hãy mở trang này trên claude.ai khi đã đăng nhập.',okL:'Đã đăng ký! Mã nhóm của bạn là',okL2:'Gửi mã này cho đồng đội để họ đăng ký',ok:'Đã đăng ký! Admin sẽ báo sảnh trực tiếp cho bạn.',fail:'Không lưu được:',
+mineT:'Đăng ký của tôi',mineS:'Việc chia sảnh được giữ bí mật; admin sẽ báo trực tiếp.',mineN:'Bạn chưa đăng ký máy chủ nào',
+admT:'Admin · Người đăng ký',copy:'Sao chép CSV',copied:'Đã sao chép ✓',copyF:'Không sao chép được',stA:'Người đăng ký',stL:'Số sảnh cần',cols:['#','Tên / UID','Thông tin','Online','Vai trò','Liên hệ','Ghi chú',''],noApps:'Chưa có người đăng ký',del:'Xoá',sure:'Chắc chưa?',srvT:'Quản lý máy chủ',apps:'{n} người đăng ký',per:'{n} người/sảnh',start:'Ngày bắt đầu',ndays:'Số ngày',cap:'Người mỗi sảnh',add:'+ Thêm máy chủ',eDate:'Vui lòng chọn ngày bắt đầu',eDup:'Đã có máy chủ vào ngày này',noSrv:'Chưa có máy chủ',reopen:'Mở',close:'Đóng',
+foot:'Chỉ admin xem được dữ liệu người đăng ký',adminOnly:'Phần này chỉ dành cho admin',connecting:'Đang kết nối…',signIn:'Hãy đăng nhập claude.ai để đăng ký',openIn:'Mở trang này trên claude.ai để đăng ký',err:'Đã xảy ra lỗi:'},
+zh:{loc:'zh-CN',tag:'一个联盟，十个国家 · 一起玩，一起开心',pickT:'选择服务器',pickS:'选择你想加入的服务器',none:'暂无开放报名的服务器',open:'报名中',closed:'报名已截止',applied:'✓ 已报名',choose:'选择',edit:'修改',change:'更换服务器',days:'约 {n} 天',starts:'{d} 开始 · 约 {n} 天',
+formT:'报名加入服务器',formE:'修改报名',n1:'报名不保证进入大厅',n2:'每个大厅 {n} 人，超出的报名者将进入下个服务器的候补名单。',n3:'如果你打算当 DIGGER，100% 保证进入大厅——请勾选下方 DIGGER。',
+name:'游戏内昵称',nameP:'例如：红龙',uidP:'例如：12345678',uidH:'可在游戏个人资料中查看',histT:'玩家资料',nation:'国家',exp:'游戏时长',e1:'不到 1 个月',e2:'1–6 个月',e3:'6–12 个月',e4:'1 年以上',prev:'以前的联盟 / 服务器（选填）',prevP:'例如：S12 联盟 Phoenix',sel:'— 请选择 —',other:'其他',
+playT:'在本服务器的游玩',actQ:'你多久上线一次？',vh:'非常活跃',vhD:'几乎全天在线，参加所有战争和活动',h:'活跃',hD:'每天稳定上线',m:'比较活跃',mD:'每天上线几次',l:'偶尔',lD:'有空时上线',dig:'我是 DIGGER',digD:'DIGGER 保证进入大厅',
+roleQ:'报名身份',solo:'单人',soloD:'独自游玩，没有队伍',leader:'队长',leaderD:'我会带朋友一起来',member:'队员',memberD:'我有队长给的队伍代码',team:'队伍代码',teamP:'例如：K7Q2XM',
+contT:'联系方式',cont:'联系应用（选填）',app:'— 选择应用 —',contP:'ID / 电话 / 用户名',contH:'方便管理员联系你',memo:'给管理员的备注（选填）',memoP:'例如：只能晚上玩',submit:'提交报名',save:'保存修改',cancel:'取消此服务器的报名',
+eName:'请输入游戏昵称',eUid:'UID 必须为 4–20 位数字',eAct:'请选择上线频率',eTeam:'队伍代码为 6 个字符',eConn:'尚未连接。请登录后在 claude.ai 中打开此页面。',okL:'报名成功！你的队伍代码是',okL2:'把代码发给队友，让他们报名',ok:'报名成功！管理员会直接通知你所在的大厅。',fail:'保存失败：',
+mineT:'我的报名',mineS:'大厅分配保密，管理员会直接通知你。',mineN:'你还没有报名任何服务器',
+admT:'管理员 · 报名者',copy:'复制 CSV',copied:'已复制 ✓',copyF:'无法复制',stA:'报名者',stL:'所需大厅',cols:['#','昵称 / UID','资料','在线','身份','联系','备注',''],noApps:'暂无报名者',del:'删除',sure:'确定？',srvT:'管理服务器',apps:'{n} 名报名者',per:'每大厅 {n} 人',start:'开始日期',ndays:'天数',cap:'每大厅人数',add:'+ 添加服务器',eDate:'请选择开始日期',eDup:'该日期已有服务器',noSrv:'暂无服务器',reopen:'开放',close:'关闭',
+foot:'报名资料仅管理员可见',adminOnly:'此部分仅限管理员',connecting:'连接中…',signIn:'请先登录 claude.ai 再报名',openIn:'请在 claude.ai 中打开此页面报名',err:'出错了：'}};
+const X={
+th:{hero:'ลงทะเบียนเซิร์ฟเวอร์',tReg:'สมัคร',tAdm:'แอดมิน',s1:'เซิร์ฟเวอร์',s2:'ประวัติ',s3:'การเล่น',s4:'ติดต่อ',next:'ถัดไป',backB:'ย้อนกลับ',ePick:'กรุณาเลือกเซิร์ฟเวอร์',srv:'เซิร์ฟเวอร์'},
+en:{hero:'Server registration',tReg:'Register',tAdm:'Admin',s1:'Server',s2:'Background',s3:'Play style',s4:'Contact',next:'Next',backB:'Back',ePick:'Please choose a server',srv:'Server'},
+id:{hero:'Pendaftaran server',tReg:'Daftar',tAdm:'Admin',s1:'Server',s2:'Latar',s3:'Gaya main',s4:'Kontak',next:'Lanjut',backB:'Kembali',ePick:'Pilih server dulu',srv:'Server'},
+ko:{hero:'서버 참가 신청',tReg:'신청',tAdm:'관리자',s1:'서버',s2:'정보',s3:'플레이',s4:'연락처',next:'다음',backB:'이전',ePick:'서버를 선택하세요',srv:'서버'},
+vi:{hero:'Đăng ký máy chủ',tReg:'Đăng ký',tAdm:'Admin',s1:'Máy chủ',s2:'Thông tin',s3:'Cách chơi',s4:'Liên hệ',next:'Tiếp',backB:'Quay lại',ePick:'Vui lòng chọn máy chủ',srv:'Máy chủ'},
+zh:{hero:'服务器报名',tReg:'报名',tAdm:'管理',s1:'服务器',s2:'资料',s3:'玩法',s4:'联系',next:'下一步',backB:'上一步',ePick:'请选择服务器',srv:'服务器'}};
+for(const k in X)Object.assign(L[k],X[k]);
+const Y={
+th:{codeL:'รหัสแก้ไขของคุณ',codeH:'จดรหัส 6 หลักนี้ไว้ ใช้คู่กับ UID เมื่อต้องการแก้ไขหรือยกเลิกการสมัคร',lookT:'ตรวจสอบด้วย UID และรหัสแก้ไข',code:'รหัสแก้ไข 6 หลัก',look:'ตรวจสอบ',notFound:'ไม่พบใบสมัคร กรุณาตรวจ UID และรหัสแก้ไขอีกครั้ง',eDupReg:'UID นี้สมัครเซิร์ฟเวอร์นี้แล้ว ถ้าต้องการแก้ไข ไปที่แท็บ "การสมัครของฉัน"',eTeamNF:'ไม่พบรหัสทีมนี้ในเซิร์ฟเวอร์นี้ ขอรหัสจากหัวหน้าทีมอีกครั้ง',eClosed:'เซิร์ฟเวอร์นี้ปิดรับสมัครแล้ว',eNet:'เชื่อมต่อไม่ได้ กรุณาลองใหม่อีกครั้ง',setup:'เว็บยังไม่ได้ตั้งค่า (config.js)',forget:'ลบออกจากเครื่องนี้',editing:'กำลังแก้ไขใบสมัครของ UID',newReg:'สมัครใหม่',mineN2:'ยังไม่มีใบสมัครที่บันทึกในเครื่องนี้ ใช้ช่องตรวจสอบด้านล่างได้'},
+en:{codeL:'Your edit code',codeH:'Keep this 6-digit code. You need it with your UID to edit or withdraw.',lookT:'Look up with UID and edit code',code:'6-digit edit code',look:'Look up',notFound:'No registration found. Check your UID and edit code.',eDupReg:'This UID is already registered for this server. To change it, use the "My registrations" tab.',eTeamNF:'That team code was not found on this server. Ask your leader again.',eClosed:'Registration for this server is closed',eNet:'Could not connect. Please try again.',setup:'The site is not configured yet (config.js)',forget:'Remove from this device',editing:'Editing the registration of UID',newReg:'New registration',mineN2:'No registrations saved on this device. Use the look-up below.'},
+id:{codeL:'Kode edit kamu',codeH:'Simpan kode 6 angka ini. Dipakai bersama UID untuk mengubah atau membatalkan.',lookT:'Cek dengan UID dan kode edit',code:'Kode edit 6 angka',look:'Cek',notFound:'Pendaftaran tidak ditemukan. Periksa UID dan kode edit.',eDupReg:'UID ini sudah terdaftar di server ini. Untuk mengubah, buka tab "Pendaftaranku".',eTeamNF:'Kode tim tidak ditemukan di server ini. Minta lagi ke ketua tim.',eClosed:'Pendaftaran server ini sudah ditutup',eNet:'Gagal terhubung. Coba lagi.',setup:'Situs belum dikonfigurasi (config.js)',forget:'Hapus dari perangkat ini',editing:'Mengubah pendaftaran UID',newReg:'Daftar baru',mineN2:'Belum ada pendaftaran tersimpan di perangkat ini. Gunakan cek di bawah.'},
+ko:{codeL:'수정 코드',codeH:'이 6자리 코드를 보관하세요. UID와 함께 수정·취소할 때 필요합니다.',lookT:'UID와 수정 코드로 조회',code:'6자리 수정 코드',look:'조회',notFound:'신청 내역이 없습니다. UID와 수정 코드를 확인하세요.',eDupReg:'이 UID는 이미 이 서버에 신청했습니다. 수정은 "내 신청" 탭에서 하세요.',eTeamNF:'이 서버에서 해당 팀 코드를 찾을 수 없습니다. 리더에게 다시 확인하세요.',eClosed:'이 서버는 모집이 마감되었습니다',eNet:'연결할 수 없습니다. 다시 시도하세요.',setup:'사이트 설정이 되어 있지 않습니다 (config.js)',forget:'이 기기에서 삭제',editing:'수정 중인 UID',newReg:'새 신청',mineN2:'이 기기에 저장된 신청이 없습니다. 아래에서 조회하세요.'},
+vi:{codeL:'Mã chỉnh sửa của bạn',codeH:'Hãy lưu mã 6 số này. Dùng cùng UID để sửa hoặc huỷ đăng ký.',lookT:'Tra cứu bằng UID và mã chỉnh sửa',code:'Mã chỉnh sửa 6 số',look:'Tra cứu',notFound:'Không tìm thấy đăng ký. Kiểm tra lại UID và mã.',eDupReg:'UID này đã đăng ký máy chủ này. Muốn sửa, vào tab "Đăng ký của tôi".',eTeamNF:'Không tìm thấy mã nhóm trên máy chủ này. Hỏi lại trưởng nhóm.',eClosed:'Máy chủ này đã đóng đăng ký',eNet:'Không kết nối được. Vui lòng thử lại.',setup:'Trang chưa được cấu hình (config.js)',forget:'Xoá khỏi thiết bị này',editing:'Đang sửa đăng ký của UID',newReg:'Đăng ký mới',mineN2:'Chưa có đăng ký nào lưu trên thiết bị này. Dùng tra cứu bên dưới.'},
+zh:{codeL:'你的修改码',codeH:'请保存这个 6 位数修改码，修改或取消报名时需与 UID 一起使用。',lookT:'用 UID 和修改码查询',code:'6 位数修改码',look:'查询',notFound:'未找到报名，请检查 UID 和修改码。',eDupReg:'该 UID 已报名此服务器。如需修改，请到“我的报名”。',eTeamNF:'此服务器中找不到该队伍代码，请再向队长确认。',eClosed:'此服务器报名已截止',eNet:'无法连接，请重试。',setup:'网站尚未配置（config.js）',forget:'从此设备移除',editing:'正在修改 UID',newReg:'新报名',mineN2:'此设备上没有保存的报名，请在下方查询。'}};
+for(const k in Y)Object.assign(L[k],Y[k]);
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='';try{lang=localStorage.getItem('amity-lang')||''}catch{}
+if(!L[lang]){const n=(navigator.language||'').slice(0,2);lang=L[n]?n:'th'}
+const t=(k,n)=>{const v=L[lang][k]??L.en[k]??k;return n==null?v:String(v).replace('{n}',n)};
+const ACT=[['vh',100],['h',75],['m',50],['l',25]];
+const ROLE=['solo','leader','member'];
+const NATIONS=['TH','KR','ID','CN','JP','VN','MY','SG','PH','TW'];
+const APPS=['Discord','LINE','WhatsApp','KakaoTalk','Telegram','WeChat','Zalo','Facebook'];
+const EXP=['e1','e2','e3','e4'];
+
+const CFG=window.AMITY_CONFIG||{};
+const sb=(window.supabase&&CFG.url&&CFG.anonKey&&!CFG.url.includes('YOUR-'))?window.supabase.createClient(CFG.url,CFG.anonKey):null;
+
+let servers=[],mine=[],editing=null,step=1,curMsg=null;
+const loadPairs=()=>{try{return JSON.parse(localStorage.getItem('amity-mine')||'[]')}catch{return[]}};
+const savePairs=p=>{try{localStorage.setItem('amity-mine',JSON.stringify(p))}catch{}};
+const addPair=(uid,code)=>{const p=loadPairs().filter(x=>!(x.uid===uid&&x.code===code));p.unshift({uid,code});savePairs(p.slice(0,10))};
+const status=k=>{$('status').classList.toggle('hide',!k);$('statusTxt').textContent=k?t(k):''};
+const msg=(el,h,ok)=>{$(el).innerHTML=h?`<div class="msg ${ok?'ok':'err'}">${h}</div>`:''};
+const errKey=e=>{const m=String(e?.message||e||'');for(const [a,b] of [['already_registered','eDupReg'],['team_not_found','eTeamNF'],['server_closed','eClosed'],['uid_invalid','eUid'],['name_required','eName'],['act_required','eAct']])if(m.includes(a))return b;return'eNet'};
+const fmt=(iso,o)=>{try{return new Intl.DateTimeFormat(t('loc'),{timeZone:'UTC',...o}).format(new Date(iso+'T12:00:00Z'))}catch{return iso}};
+const lbl=s=>({day:+s.date.slice(8,10),mon:fmt(s.date,{month:'short',year:'numeric'}),name:fmt(s.date,{day:'numeric',month:'long'}),long:t('starts').replace('{d}',fmt(s.date,{dateStyle:'long'})).replace('{n}',s.days)});
+const actName=k=>ACT.some(a=>a[0]===k)?t(k):'-';
+const roleName=k=>ROLE.includes(k)?t(k):'-';
+const expName=k=>EXP.includes(k)?t(k):(k||'');
+const othr=x=>x==='other'?t('other'):x;
+const opts=(el,list,ph,lab=x=>x)=>{const v=$(el).value;$(el).innerHTML=`<option value="">${esc(ph)}</option>`+list.map(x=>`<option value="${esc(x)}">${esc(lab(x))}</option>`).join('');$(el).value=v};
+const item=(s,extra,actions)=>{const l=lbl(s);return `<div class="it"><div class="dt"><span>${esc(l.mon)}</span><b>${l.day}</b></div><div class="tx"><b>${esc(l.name)}</b><small>${extra}</small></div><div class="ac">${actions}</div></div>`};
+const curSid=()=>document.querySelector('input[name=srv]:checked')?.value;
+const curSrv=()=>servers.find(s=>s.id===curSid());
+const myFor=sid=>mine.find(a=>a.server_id===sid);
+
+/* ---------- views ---------- */
+function show(v){for(const x of['reg','mine'])$('v-'+x).classList.toggle('hide',x!==v);
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));
+  if(v==='mine')refreshMine();}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;$('langSel').value=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
+  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
+  const kA=document.querySelector('input[name=act]:checked')?.value,kR=document.querySelector('input[name=role]:checked')?.value||'solo';
+  $('actSeg').innerHTML=ACT.map(([k,p])=>`<label><input type="radio" name="act" value="${k}"${k===kA?' checked':''}><div class="meter">${[25,50,75,100].map(q=>`<i class="${q<=p?'on':''}"></i>`).join('')}</div><b>${t(k)}</b><small>${t(k+'D')}</small></label>`).join('');
+  $('roles').innerHTML=ROLE.map(k=>`<label class="rl"><input type="radio" name="role" value="${k}"${k===kR?' checked':''}><b>${t(k)}</b><small>${t(k+'D')}</small></label>`).join('');
+  opts('nation',[...NATIONS,'other'],t('sel'),othr);opts('exp',EXP,t('sel'),t);opts('app',[...APPS,'other'],t('app'),othr);
+  if(curMsg)curMsg();renderCal();renderMine();setStep(step);
+}
+$('langSel').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('amity-lang',lang)}catch{}applyLang()});
+
+/* ---------- wizard ---------- */
+function renderCal(){
+  const keep=curSid();const open=servers.filter(s=>s.open);
+  $('cal').innerHTML=open.length?open.map(s=>{const l=lbl(s),done=myFor(s.id);
+    return `<label class="pg"><input type="radio" name="srv" value="${esc(s.id)}"${s.id===keep?' checked':''}><div class="m">${esc(l.mon)}</div><div class="d">${l.day}</div><small>${esc(t('days',s.days))}</small>${done?`<span class="ck">${esc(t('applied'))}</span>`:''}</label>`}).join('')
+    :`<p class="sub">${esc(t('none'))}</p>`;
+}
+$('cal').addEventListener('change',()=>{const a=myFor(curSid());if(a)loadReg(a,true);else if(editing){editing=null;$('uid').readOnly=false}});
+function loadReg(a,asEdit){
+  for(const k of['name','uid','nation','exp','history','app','contact','memo'])$(k).value=a[k]||'';
+  $('digger').checked=!!a.digger;
+  document.querySelectorAll('input[name=act]').forEach(i=>i.checked=i.value===a.act);
+  document.querySelectorAll('input[name=role]').forEach(i=>i.checked=i.value===(a.role||'solo'));
+  $('team').value=a.role==='member'?(a.team||''):'';toggleTeam();
+  if(asEdit){editing={sid:a.server_id,uid:a.uid,code:a._code};$('uid').readOnly=true}
+}
+function setStep(n){
+  step=n;document.querySelectorAll('.step').forEach(e=>e.classList.toggle('hide',+e.dataset.step!==n));
+  [...$('rail').children].forEach((e,i)=>{e.className=i+1===n?'on':i+1<n?'done':''});
+  $('prevB').style.visibility=n>1?'visible':'hidden';
+  $('nextB').classList.toggle('hide',n===4);$('submit').classList.toggle('hide',n!==4);
+  const s=curSrv(),own=editing&&s&&editing.sid===s.id;
+  $('submit').textContent=own?t('save'):t('submit');
+  if(s)$('srvLine').textContent=t('srv')+': '+lbl(s).long+(own?` · ${t('editing')} ${editing.uid}`:'');
+  if(n===4)renderSum();
+}
+function renderSum(){const v=k=>$(k).value.trim();const a=document.querySelector('input[name=act]:checked')?.value,r=document.querySelector('input[name=role]:checked')?.value;
+  const rows=[[t('s1'),curSrv()?lbl(curSrv()).name:'-'],[t('name'),v('name')+' · UID '+v('uid')],[t('nation'),othr(v('nation'))||'-'],[t('exp'),expName(v('exp'))||'-'],
+    [t('actQ'),actName(a)+($('digger').checked?' · DIGGER':'')],[t('roleQ'),roleName(r)+(r==='member'&&v('team')?' · '+v('team').toUpperCase():'')]];
+  $('sum').innerHTML=rows.map(([k,x])=>`<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('')}
+function check(n){const v=k=>$(k).value.trim();
+  if(n===1&&!curSrv())return'ePick';
+  if(n===2){if(!v('name'))return'eName';if(!/^\d{4,20}$/.test(v('uid')))return'eUid'}
+  if(n===3){if(!document.querySelector('input[name=act]:checked'))return'eAct';
+    if(document.querySelector('input[name=role]:checked')?.value==='member'&&!/^[A-Z0-9]{6}$/.test(v('team').toUpperCase()))return'eTeam'}
+  return null}
+const err=k=>{curMsg=()=>msg('formMsg',esc(t(k)));curMsg()};
+$('nextB').addEventListener('click',()=>{const e=check(step);if(e)return err(e);curMsg=null;msg('formMsg','');setStep(step+1);$('v-reg').scrollIntoView({block:'start'})});
+$('prevB').addEventListener('click',()=>{curMsg=null;msg('formMsg','');setStep(Math.max(1,step-1))});
+function toggleTeam(){$('teamBox').classList.toggle('hide',document.querySelector('input[name=role]:checked')?.value!=='member')}
+$('roles').addEventListener('change',toggleTeam);
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  for(const n of[1,2,3]){const x=check(n);if(x){setStep(n);return err(x)}}
+  if(!sb)return err('setup');
+  const s=curSrv(),v=k=>$(k).value.trim();
+  const p={server_id:s.id,name:v('name'),uid:v('uid'),nation:v('nation'),exp:v('exp'),history:v('history'),
+    act:document.querySelector('input[name=act]:checked').value,digger:$('digger').checked,
+    role:document.querySelector('input[name=role]:checked')?.value||'solo',team:v('team').toUpperCase(),
+    app:v('app'),contact:v('contact'),memo:v('memo'),lang};
+  const code=editing&&editing.sid===s.id?editing.code:null;
+  $('submit').disabled=true;
+  try{const {data,error}=await sb.rpc('submit_application',{p,p_code:code});if(error)throw error;
+    addPair(p.uid,data.code);editing={sid:s.id,uid:p.uid,code:data.code};$('uid').readOnly=true;
+    await refreshMine();setStep(4);
+    curMsg=()=>msg('formMsg',`✓ ${esc(p.role==='leader'?t('okL'):t('ok'))}${p.role==='leader'?` <span class="code">${esc(data.team)}</span><br>${esc(t('okL2'))}`:''}
+      <br><br><b>${esc(t('codeL'))}:</b> <span class="code">${esc(data.code)}</span><br><small>${esc(t('codeH'))}</small>`,true);curMsg();
+  }catch(x){err(errKey(x))}
+  $('submit').disabled=false;
+});
+
+/* ---------- my registrations ---------- */
+async function refreshMine(){
+  if(!sb)return;const pairs=loadPairs();const out=[];
+  for(const pr of pairs){try{const {data}=await sb.rpc('my_applications',{p_uid:pr.uid,p_code:pr.code});(data||[]).forEach(a=>out.push({...a,_code:pr.code}))}catch{}}
+  mine=out;renderMine();renderCal();
+}
+function renderMine(){
+  $('mineList').innerHTML=mine.length?mine.map((a,i)=>{const s=servers.find(x=>x.id===a.server_id)||{id:a.server_id,date:a.server_id.replace(/^s(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3'),days:'?'};
+    const info=`${esc(a.name)} · UID ${esc(a.uid)} · ${esc(roleName(a.role))}${a.digger?' · DIGGER':''}${a.team?` · <span class="code" style="font-size:14px;padding:0 6px">${esc(a.team)}</span>`:''}<br>${esc(t('codeL'))}: <b>${esc(a._code)}</b>`;
+    const open=servers.some(x=>x.id===a.server_id&&x.open);
+    return item(s,info,(open?`<button class="btn ghost sm" type="button" data-edit="${i}">${esc(t('edit'))}</button><button class="btn ghost sm" type="button" data-wd="${i}">${esc(t('cancel'))}</button>`:'')+`<button class="btn ghost sm" type="button" data-forget="${i}">${esc(t('forget'))}</button>`)}).join('')
+    :`<p class="sub">${esc(t('mineN2'))}</p>`;
+}
+$('mineList').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]'),wd=e.target.closest('[data-wd]'),fg=e.target.closest('[data-forget]');
+  if(ed){const a=mine[+ed.dataset.edit];show('reg');renderCal();const i=document.querySelector(`input[name=srv][value="${CSS.escape(a.server_id)}"]`);if(i)i.checked=true;loadReg(a,true);curMsg=null;msg('formMsg','');setStep(2)}
+  if(wd){if(wd.dataset.sure!=='1'){wd.dataset.sure='1';wd.textContent=t('sure');setTimeout(()=>{wd.dataset.sure='';wd.textContent=t('cancel')},3000);return}
+    const a=mine[+wd.dataset.wd];try{await sb.rpc('withdraw_application',{p_server:a.server_id,p_uid:a.uid,p_code:a._code});if(editing?.sid===a.server_id)resetForm();await refreshMine()}catch{}}
+  if(fg){const a=mine[+fg.dataset.forget];savePairs(loadPairs().filter(x=>!(x.uid===a.uid&&x.code===a._code)));await refreshMine()}
+});
+$('lookForm').addEventListener('submit',async e=>{
+  e.preventDefault();const uid=$('lkUid').value.trim(),code=$('lkCode').value.trim();
+  if(!/^\d{4,20}$/.test(uid))return msg('lookMsg',esc(t('eUid')));
+  if(!sb)return msg('lookMsg',esc(t('setup')));
+  try{const {data,error}=await sb.rpc('my_applications',{p_uid:uid,p_code:code});if(error)throw error;
+    if(!data?.length)return msg('lookMsg',esc(t('notFound')));
+    addPair(uid,code);msg('lookMsg','');$('lkCode').value='';await refreshMine()}catch{msg('lookMsg',esc(t('eNet')))}
+});
+function resetForm(){editing=null;$('form').reset();$('uid').readOnly=false;toggleTeam()}
+
+/* ---------- start ---------- */
+async function init(){
+  if(!sb){status('setup');return}
+  status('connecting');
+  try{const {data,error}=await sb.from('servers').select('*').order('start_date');if(error)throw error;
+    servers=(data||[]).map(s=>({id:s.id,date:s.start_date,days:s.days,cap:s.cap,open:s.open}));status('');renderCal();await refreshMine();
+  }catch{status('eNet')}
+}
+
+/* ---------- pixel scene (original artwork) ---------- */
+{
+const W=320,H=180,NS='http://www.w3.org/2000/svg';
+const r=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+let s='';
+// sky bands
+['#8fcbea','#9fd3ef','#b0dbf2','#c2e3f4','#d3ebf6'].forEach((c,i)=>s+=r(0,i*18,W,18,c));
+s+=r(0,90,W,90,'#d3ebf6');
+// clouds
+const cloud=(x,y,k)=>r(x+4*k,y,12*k,3*k,'#fff')+r(x,y+3*k,22*k,3*k,'#fff')+r(x+2*k,y+6*k,16*k,2*k,'#eaf4f9');
+s+=cloud(18,14,1.4)+cloud(150,8,1)+cloud(232,22,1.6)+cloud(92,34,.8);
+// mountains (stepped)
+const mtn=(x,w,h,c)=>{let o='';for(let i=0;i<h;i+=3){const ww=Math.round(w*(i+3)/h);o+=r(x+(w-ww)/2,96-h+i,ww,3,c)}return o};
+s+=mtn(-20,120,46,'#b6d1dc')+mtn(70,150,58,'#a9c6d3')+mtn(190,140,40,'#b6d1dc')+mtn(250,110,52,'#a9c6d3');
+// far pagoda
+const roof=(cx,y,w,c,c2)=>{let o='';for(let i=0;i<4;i++){const ww=w-(3-i)*4;o+=r(cx-ww/2,y+i,ww,1,i===3?c2:c)}return o+r(cx-w/2-2,y+2,2,1,c)+r(cx+w/2,y+2,2,1,c)};
+{const x=268;for(let i=0;i<5;i++){const w=32-i*4,y=94-i*10;s+=r(x-(w-10)/2,y+4,w-10,6,'#c9b48e')+r(x-2,y+5,4,4,'#6e4a32')+roof(x,y,w,'#6f7b88','#59646f')}s+=r(x-1,48,2,6,'#e8b84a')}
+// pine rows
+const pine=(x,y,h,a,b)=>{let o=r(x-1,y+h-3,2,4,'#5b4632');for(let i=0;i<h-2;i+=2){const w=2+Math.round(i*.9);o+=r(x-w/2,y+i,w,2,i%4?a:b)}return o};
+for(let i=0;i<34;i++){const x=i*10+(i%3)*3-4,h=16+(i*7)%10;s+=pine(x,102-h+(i%2)*3,h,'#7aa58a','#8bb898')}
+// houses inside the walls
+const house=(x,y,w,h,wall,rf,rf2)=>r(x,y,w,h,wall)+r(x+2,y+3,3,3,'#3a2a1c')+r(x+w-5,y+3,3,3,'#3a2a1c')+roof(x+w/2,y-4,w+6,rf,rf2);
+[[8,100,22],[36,96,26],[68,101,20],[94,98,24],[204,99,24],[232,101,20],[284,97,26],[304,101,18]].forEach(([x,y,w],i)=>s+=house(x,y,w,112-y,i%2?'#e6d6b4':'#d9c6a0',i%3?'#5f6873':'#6e5a4a',i%3?'#4d5560':'#57463a'));
+// city wall
+s+=r(0,112,W,26,'#cdbb95')+r(0,112,W,3,'#e2d3b0')+r(0,135,W,3,'#a9946c');
+for(let y=0;y<4;y++)for(let x=-(y%2)*8;x<W;x+=16)s+=r(x,116+y*5,1,5,'#b3a07a')+r(x,120+y*5,16,1,'#b3a07a');
+for(let x=0;x<W;x+=12)s+=r(x,106,7,6,'#cdbb95')+r(x,106,7,1,'#e2d3b0');
+// gate tower
+s+=r(124,100,72,38,'#cdbb95')+r(124,100,72,2,'#e2d3b0');
+for(let y=0;y<7;y++)for(let x=124-(y%2)*6;x<196;x+=12)s+=r(Math.max(124,x),104+y*5,1,5,'#b3a07a')+r(Math.max(124,x),108+y*5,12,1,'#b3a07a');
+s+=r(146,112,28,26,'#7a5f3e')+r(149,115,22,23,'#3a2a1c')+r(159,115,2,23,'#5a442c')+r(152,124,3,1,'#c9a25a')+r(165,124,3,1,'#c9a25a');
+s+=r(144,108,32,4,'#a9946c')+r(150,104,20,4,'#c9483b')+r(152,105,16,2,'#e8b84a');
+// tower hall, two-tier roof
+s+=r(132,84,56,16,'#b8483a')+r(132,84,56,2,'#d65a4a');for(let x=136;x<188;x+=8)s+=r(x,88,4,8,'#f1e4c6')+r(x+1,89,2,6,'#7a5f3e');
+s+=roof(160,78,72,'#4d5560','#3d444d')+r(124,82,72,2,'#3d444d');
+s+=r(140,68,40,10,'#b8483a')+r(144,70,32,6,'#f1e4c6');for(let x=146;x<176;x+=6)s+=r(x,70,1,6,'#7a5f3e');
+s+=roof(160,62,52,'#4d5560','#3d444d')+r(132,66,56,2,'#3d444d')+r(156,56,8,2,'#e8b84a')+r(158,54,4,2,'#e8b84a');
+// lanterns
+const lan=x=>r(x,84,1,3,'#3a2a1c')+r(x-2,87,5,5,'#e0443a')+r(x-1,88,3,3,'#ff7a5a')+r(x,92,1,2,'#e8b84a');
+s+=lan(130)+lan(190)+lan(146)+lan(174);
+// banners on the wall
+const flag=(x,c)=>`<g class="flag" style="transform-origin:${x+2}px 86px">`+r(x,84,2,28,'#5b4632')+r(x+2,86,14,10,c)+r(x+2,96,10,3,c)+r(x+6,88,4,4,'#fbf3df')+r(x+9,91,4,4,'#2a2230')+'</g>';
+[[18,'#c9483b'],[64,'#f0a92a'],[106,'#c9483b'],[208,'#c9483b'],[250,'#f0a92a'],[296,'#c9483b']].forEach(([x,c])=>s+=flag(x,c));
+// grass tiles and stone road to the gate
+s+=r(0,138,W,42,'#a9cf6a');
+for(let y=138;y<H;y+=10)s+=r(0,y,W,1,'#94bb57');
+for(let x=0;x<W;x+=20)s+=r(x,138,1,42,'#94bb57');
+for(let y=138,i=0;y<H;y+=2,i++){const w=30+i*3;s+=r(160-w/2,y,w,2,i%2?'#ddd3a6':'#e6ddb2')}
+for(let y=142;y<H;y+=8){const w=30+(y-138)*1.5;s+=r(160-w/2,y,w,1,'#c7bc8c')}
+s+=r(140,138,40,2,'#b3a07a');
+const svg=document.createElementNS(NS,'svg');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','xMidYMax slice');svg.setAttribute('shape-rendering','crispEdges');svg.setAttribute('aria-hidden','true');
+svg.innerHTML=s;document.querySelector('.scene').appendChild(svg);
+}
+applyLang();show('reg');init();
+}
+</script>
+</body>
+</html>

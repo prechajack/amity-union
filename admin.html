@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amity · หลังบ้านแอดมิน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&text=0123456789&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a war-camp recruiting desk in a pixel-art game: bold, sunny, a little heroic
+   IDEA: the union's muster board, nailed up in front of a fortress wall
+   PICTURE: a full-screen pixel scene — sky, pines, stone wall, watchtower, banners, three original chibi warriors
+   COLOUR and TYPE: sky blue and pine green scene, parchment panels with ink borders, gold buttons, banner orange; Pixelify Sans + Anuphan
+   LAYOUT: top bar → logo over the scene → parchment wizard panel; warriors stand at the sides, stack under 600px */
+:root{color-scheme:light dark;
+--bar:#2a2230;--panel:light-dark(#fbf3df,#2b2520);--soft:light-dark(#f3e6c8,#362e27);
+--ink:light-dark(#2a2230,#f4ead6);--muted:light-dark(#76664f,#bcae95);--line:light-dark(#d9c7a2,#4d4236);--edge:#2a2230;
+--or:#f0a92a;--or2:#c98512;--red:#c9483b;--orS:light-dark(#fff2cc,#43361c);--ok:light-dark(#e4f3da,#20331c);--bad:light-dark(#fbe0da,#3f201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#9fd3ef;color:var(--ink);font:16px/1.55 Anuphan,"Noto Sans KR","Noto Sans SC","PingFang SC","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+.scene{position:fixed;inset:0;z-index:-1;background:#bfe4f3}
+.scene svg{width:100%;height:100%;display:block;image-rendering:pixelated}
+:root[data-theme=dark] .scene{filter:brightness(.55) saturate(.9) hue-rotate(-10deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .scene{filter:brightness(.55) saturate(.9) hue-rotate(-10deg)}}
+.bar{background:rgba(42,34,48,.92);color:#fff;position:sticky;top:0;z-index:5;border-bottom:4px solid #120e16}
+.bar .in{max-width:1000px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font:700 20px "Pixelify Sans",sans-serif;letter-spacing:.1em;margin-right:auto;color:var(--or)}
+.brand i{width:24px;height:24px;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;letter-spacing:0;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3)}
+.tabs{display:flex;gap:2px}
+.tabs button{background:none;border:0;color:#d9d0e0;font:500 15px Anuphan,sans-serif;min-height:44px;padding:0 12px;cursor:pointer;border-bottom:4px solid transparent}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--or)}
+.lang select{background:#3a3042;color:#fff;border:2px solid #120e16;font:15px Anuphan,sans-serif;min-height:40px;padding:0 8px}
+.hero{padding:28px 16px 24px;text-align:center;min-height:min(58vh,540px)}
+.logo{display:inline-block;font:700 clamp(46px,10vw,78px)/1 "Pixelify Sans",sans-serif;letter-spacing:.06em;color:#ffd35a;
+text-shadow:0 4px 0 #c97a12,4px 0 0 #2a2230,-4px 0 0 #2a2230,0 -4px 0 #2a2230,0 8px 0 #2a2230,4px 4px 0 #2a2230,-4px 4px 0 #2a2230,4px -4px 0 #2a2230,-4px -4px 0 #2a2230,0 12px 0 rgba(0,0,0,.2)}
+.hero h1{font:600 clamp(20px,3.4vw,26px)/1.2 Anuphan,sans-serif;margin:18px auto 4px;display:table;background:var(--edge);color:#fff;padding:4px 14px}
+.hero p{margin:8px auto 0;color:#2a2230;font-weight:500;max-width:58ch;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.nat{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.nat span{font:500 12px "Press Start 2P","Pixelify Sans",sans-serif;background:#fbf3df;color:#2a2230;border:2px solid #2a2230;padding:0 6px}
+main{max-width:720px;margin:0 auto 30px;padding:0 14px}
+.panel{background:var(--panel);border:4px solid var(--edge);box-shadow:6px 6px 0 rgba(20,14,24,.45);padding:22px;margin-bottom:18px;position:relative}
+.panel::before{content:"";position:absolute;inset:4px;border:2px solid var(--line);pointer-events:none}
+h2{font:600 22px/1.25 Anuphan,sans-serif;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:20px;counter-reset:s}
+.rail div{font-size:13px;color:var(--muted);padding:6px 8px;background:var(--soft);border:2px solid var(--line);counter-increment:s}
+.rail div::before{content:counter(s);font:400 12px "Press Start 2P","Pixelify Sans",sans-serif;margin-right:6px}
+.rail .on{color:#2a2230;font-weight:600;background:var(--or);border-color:var(--edge)}.rail .done{color:var(--ink);border-color:var(--edge)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;position:relative}
+.pg{position:relative;border:3px solid var(--edge);cursor:pointer;background:#fffaf0;color:#2a2230;text-align:center;box-shadow:4px 4px 0 rgba(42,34,48,.25)}
+.pg input{position:absolute;opacity:0;pointer-events:none}
+.pg .m{background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:5px}
+.pg .d{font:400 34px/1.2 "Press Start 2P","Pixelify Sans",sans-serif;padding:12px 0 2px}
+.pg small{display:block;color:#76664f;font-size:13px;padding:0 8px 12px}
+.pg .ck{position:absolute;top:34px;right:6px;font-size:12px;background:#d8f0c8;border:2px solid var(--edge);padding:0 6px}
+.pg:has(input:checked){background:#fff2cc;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--or2)}
+.pg:has(input:checked) .m{background:var(--or);color:#2a2230}
+.pg:has(input:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+.note{border:2px solid var(--or2);background:var(--orS);padding:10px 14px;font-size:14px;margin:16px 0 0;position:relative}
+.note b{display:block}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lbl{display:block;font-weight:500;margin:16px 0 6px;font-size:15px}
+.req{color:var(--red)}
+input[type=text],input[type=number],input[type=date],select.f,textarea{width:100%;font:16px Anuphan,sans-serif;padding:9px 12px;min-height:46px;background:light-dark(#fffdf6,#1f1a16);color:var(--ink);border:3px solid var(--edge);border-radius:0;position:relative}
+input:focus,select.f:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px var(--or)}
+textarea{min-height:84px;resize:vertical}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative}
+.seg label{position:relative;padding:10px;cursor:pointer;border:3px solid var(--edge);background:light-dark(#fffdf6,#1f1a16);min-height:64px}
+.seg input,.rl input{position:absolute;opacity:0;pointer-events:none}
+.seg b,.rl b{display:block;font-weight:600;font-size:15px}.seg small,.rl small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.meter{display:flex;gap:3px;margin-bottom:7px}.meter i{width:10px;height:10px;background:var(--line)}.meter i.on{background:var(--red)}
+.seg label:has(input:checked),.rl:has(input:checked){background:var(--orS);box-shadow:inset 0 0 0 3px var(--or)}
+.seg label:has(input:focus-visible),.rl:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.sw{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border:3px dashed var(--edge);cursor:pointer;position:relative;background:light-dark(#eef6e2,#1e2a1b)}
+.sw input{position:absolute;opacity:0}
+.sw .tg{flex:none;width:48px;height:26px;background:var(--line);border:3px solid var(--edge);position:relative}
+.sw .tg::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border:2px solid var(--edge)}
+.sw:has(input:checked) .tg{background:#6aa84f}.sw:has(input:checked) .tg::after{left:24px}
+.sw:has(input:focus-visible){outline:3px solid var(--red)}
+.sw b{display:block;font-weight:600}.sw small{color:var(--muted);font-size:13px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
+.rl{position:relative;border:3px solid var(--edge);padding:12px;cursor:pointer;background:light-dark(#fffdf6,#1f1a16)}
+.row{display:flex;gap:8px;flex-wrap:wrap;position:relative}.row>*{flex:1 1 180px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:3px dotted var(--line);position:relative}
+.btn{font:600 16px Anuphan,sans-serif;min-height:46px;padding:8px 22px;border:3px solid var(--edge);background:var(--or);color:#2a2230;cursor:pointer;box-shadow:inset -4px -4px 0 var(--or2),3px 3px 0 rgba(42,34,48,.35)}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translate(2px,2px);box-shadow:inset -4px -4px 0 var(--or2)}
+.btn.ghost{background:light-dark(#fffdf6,#1f1a16);color:var(--ink);box-shadow:inset -3px -3px 0 var(--line)}
+.btn.dark{background:var(--red);color:#fff;box-shadow:inset -4px -4px 0 #8f2c22,3px 3px 0 rgba(42,34,48,.35)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:38px;padding:4px 14px;font-size:14px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--soft);border:2px solid var(--line);padding:12px 14px;font-size:14px;margin-top:16px;position:relative}
+.sum dt{color:var(--muted)}.sum dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.msg{padding:12px 14px;border:3px solid var(--edge);margin-top:14px;font-size:15px;position:relative}
+.msg.ok{background:var(--ok)}.msg.err{background:var(--bad)}
+.code{font:700 20px "Press Start 2P","Pixelify Sans",monospace;font-synthesis:none;letter-spacing:.18em;background:#fff2cc;color:#2a2230;border:3px dashed var(--edge);padding:0 10px;display:inline-block}
+.list{display:grid;gap:10px;position:relative}
+.it{display:flex;gap:14px;align-items:center;border:3px solid var(--edge);background:light-dark(#fffdf6,#1f1a16);padding:10px 12px;flex-wrap:wrap}
+.it .dt{flex:none;width:58px;text-align:center;border:3px solid var(--edge);background:#fffaf0;color:#2a2230}
+.it .dt span{display:block;background:var(--red);color:#fff;font-size:11px;padding:2px}
+.it .dt b{display:block;font:400 17px/1.6 "Press Start 2P","Pixelify Sans",sans-serif}
+.it .tx{flex:1 1 200px}.it .tx b{display:block}.it .tx small{color:var(--muted);font-size:13px}
+.it .ac{display:flex;gap:6px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0;position:relative}
+.stats div{border:3px solid var(--edge);background:light-dark(#fffdf6,#1f1a16);padding:8px 12px}
+.stats b{display:block;font:400 22px/1.4 "Press Start 2P","Pixelify Sans",sans-serif}.stats small{font-size:12px;color:var(--muted)}
+.tbl{overflow-x:auto;position:relative}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:2px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--muted);white-space:nowrap}
+td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-height:32px}
+.badge{display:inline-block;font-size:12px;padding:0 6px;background:var(--soft);border:2px solid var(--line);white-space:nowrap}
+.foot{text-align:center;font-size:13px;margin:10px auto 30px;background:rgba(42,34,48,.85);color:#f4ead6;display:table;padding:4px 12px}
+.mini{display:none}
+.hide{display:none!important}
+@media(max-width:600px){.g2,.roles{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.rail div{font-size:11px;padding:4px;overflow-wrap:anywhere}.mini{display:block;width:230px;margin:14px auto 0}.mini svg{width:100%;height:auto;display:block}.brand{margin-right:0;flex:1}.tabs{order:3;width:100%;overflow-x:auto}}
+@media(prefers-reduced-motion:no-preference){.step{animation:in .2s steps(4)}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.scene .flag{animation:wave 1.2s steps(2) infinite}@keyframes wave{50%{transform:skewY(6deg)}}}
+</style>
+<style>
+.hero{min-height:0;padding:22px 16px 18px}
+.atabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.atabs button{font:600 15px Anuphan,sans-serif;min-height:42px;padding:4px 16px;border:3px solid var(--edge);background:light-dark(#fffdf6,#1f1a16);color:var(--ink);cursor:pointer}
+.atabs button[aria-selected=true]{background:var(--or);color:#2a2230}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.who{font-size:14px;color:#2a2230;background:#fbf3df;border:2px solid #2a2230;padding:2px 10px;display:inline-block;margin-top:10px}
+@media(max-width:600px){.filters{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="scene"></div>
+<div class="bar"><div class="in">
+  <div class="brand"><i>A</i>AMITY · ADMIN</div>
+  <a href="./" style="color:#d9d0e0;font-size:15px">← หน้าสมัคร</a>
+  <button class="btn ghost sm hide" id="logout" type="button" style="background:#3a3042;color:#fff">ออกจากระบบ</button>
+</div></div>
+
+<section class="hero"><div class="in">
+  <div class="logo" style="font-size:clamp(36px,7vw,54px)">AMITY</div>
+  <h1>หลังบ้านแอดมิน</h1>
+  <div id="whoBox"></div>
+</div></section>
+
+<main style="max-width:1000px">
+<div id="status" class="panel hide"><p class="sub" id="statusTxt" style="margin:0"></p></div>
+
+<!-- LOGIN -->
+<section id="v-login" class="panel hide" style="max-width:480px;margin-inline:auto">
+  <h2 id="lgTitle">เข้าสู่ระบบแอดมิน</h2>
+  <p class="sub" id="lgSub">ใช้อีเมลที่ถูกเพิ่มเป็นแอดมินไว้แล้ว</p>
+  <form id="lgForm" novalidate>
+    <label class="lbl" for="lgEmail">อีเมล</label><input type="text" id="lgEmail" inputmode="email" autocomplete="email">
+    <label class="lbl" for="lgPass">รหัสผ่าน</label><input type="password" id="lgPass" autocomplete="current-password" style="width:100%;font:16px Anuphan,sans-serif;padding:9px 12px;min-height:46px;border:3px solid var(--edge);background:light-dark(#fffdf6,#1f1a16);color:var(--ink)">
+    <div id="lgMsg"></div>
+    <div class="nav"><button class="btn ghost" type="button" id="lgMode">สร้างบัญชีแอดมินใหม่</button><button class="btn" type="submit" id="lgBtn">เข้าสู่ระบบ</button></div>
+  </form>
+  <p class="sub" style="margin-top:14px"><button type="button" id="lgForgot" style="background:none;border:0;color:var(--red);text-decoration:underline;font:inherit;cursor:pointer;padding:0">ลืมรหัสผ่าน</button></p>
+</section>
+
+<!-- SET NEW PASSWORD -->
+<section id="v-pass" class="panel hide" style="max-width:480px;margin-inline:auto">
+  <h2>ตั้งรหัสผ่านใหม่</h2>
+  <form id="pwForm" novalidate>
+    <label class="lbl" for="pw1">รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)</label><input type="password" id="pw1" autocomplete="new-password" style="width:100%;font:16px Anuphan,sans-serif;padding:9px 12px;min-height:46px;border:3px solid var(--edge);background:light-dark(#fffdf6,#1f1a16);color:var(--ink)">
+    <div id="pwMsg"></div>
+    <div class="nav"><button class="btn ghost" type="button" id="pwCancel">ยกเลิก</button><button class="btn" type="submit">บันทึกรหัสผ่าน</button></div>
+  </form>
+</section>
+
+<!-- DASHBOARD -->
+<section id="v-dash" class="panel hide">
+  <div class="atabs" role="tablist">
+    <button type="button" data-tab="apps" aria-selected="true">ผู้สมัคร</button>
+    <button type="button" data-tab="srv">เซิร์ฟเวอร์</button>
+    <button type="button" data-tab="adm">แอดมิน</button>
+    <button type="button" id="chgPass" style="margin-left:auto">เปลี่ยนรหัสผ่าน</button>
+  </div>
+
+  <div data-pane="apps">
+    <div class="row"><select class="f" id="aSrv"></select>
+      <button class="btn ghost" id="aRefresh" type="button" style="flex:0 1 auto">รีเฟรช</button>
+      <button class="btn ghost" id="aCsv" type="button" style="flex:0 1 auto">ดาวน์โหลด CSV</button>
+      <button class="btn ghost" id="aCopy" type="button" style="flex:0 1 auto">คัดลอก</button></div>
+    <div class="stats" id="aStats"></div>
+    <div class="filters">
+      <input type="text" id="fQ" placeholder="ค้นหาชื่อ / UID / รหัสทีม" aria-label="ค้นหา">
+      <select class="f" id="fAct" aria-label="ออนไลน์"><option value="">ออนไลน์: ทั้งหมด</option><option value="vh">แอคทีฟมาก</option><option value="h">แอคทีฟ</option><option value="m">ค่อนข้างแอคทีฟ</option><option value="l">นานๆ ครั้ง</option></select>
+      <select class="f" id="fRole" aria-label="บทบาท"><option value="">บทบาท: ทั้งหมด</option><option value="solo">Solo</option><option value="leader">หัวหน้าทีม</option><option value="member">สมาชิกทีม</option></select>
+      <select class="f" id="fDig" aria-label="DIGGER"><option value="">DIGGER: ทั้งหมด</option><option value="1">เฉพาะ DIGGER</option><option value="0">ไม่ใช่ DIGGER</option></select>
+    </div>
+    <div class="tbl" style="margin-top:12px"><table><thead><tr><th>#</th><th>ชื่อ / UID</th><th>ประเทศ</th><th>ประวัติ</th><th>ออนไลน์</th><th>บทบาท</th><th>ติดต่อ</th><th>หมายเหตุ</th><th>สมัครเมื่อ</th><th></th></tr></thead><tbody id="aRows"></tbody></table></div>
+    <p class="sub" id="aEmpty" style="margin-top:10px">ยังไม่มีผู้สมัคร</p>
+  </div>
+
+  <div data-pane="srv" class="hide">
+    <h2>เซิร์ฟเวอร์</h2><p class="sub">ปิดรับสมัครได้ทุกเมื่อ · ลบเซิร์ฟเวอร์จะลบใบสมัครของเซิร์ฟเวอร์นั้นทั้งหมดด้วย</p>
+    <div class="list" id="sList"></div>
+    <h2 style="margin-top:22px;font-size:18px">เพิ่มเซิร์ฟเวอร์</h2>
+    <div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <div><label class="lbl" for="nsDate">วันเริ่ม</label><input type="date" id="nsDate"></div>
+      <div><label class="lbl" for="nsDays">จำนวนวัน</label><input type="number" id="nsDays" value="7" min="1" max="90"></div>
+      <div><label class="lbl" for="nsCap">คนต่อล็อบบี้</label><input type="number" id="nsCap" value="40" min="1" max="500"></div>
+    </div>
+    <button class="btn dark" id="nsAdd" type="button" style="margin-top:12px">+ เพิ่มเซิร์ฟเวอร์</button>
+    <div id="sMsg"></div>
+  </div>
+
+  <div data-pane="adm" class="hide">
+    <h2>รายชื่อแอดมิน</h2>
+    <p class="sub">เพิ่มอีเมลที่นี่ แล้วให้คนนั้นเปิดหน้านี้ กด "สร้างบัญชีแอดมินใหม่" ด้วยอีเมลเดียวกัน</p>
+    <div class="list" id="admList"></div>
+    <div class="row" style="margin-top:12px"><input type="text" id="admEmail" inputmode="email" placeholder="อีเมลแอดมินใหม่" aria-label="อีเมลแอดมินใหม่"><button class="btn dark" id="admAdd" type="button" style="flex:0 1 auto">+ เพิ่มแอดมิน</button></div>
+    <div id="admMsg"></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=(el,h,ok)=>{$(el).innerHTML=h?`<div class="msg ${ok?'ok':'err'}">${h}</div>`:''};
+const status=t=>{$('status').classList.toggle('hide',!t);$('statusTxt').textContent=t||''};
+const CFG=window.AMITY_CONFIG||{};
+const sb=(window.supabase&&CFG.url&&CFG.anonKey&&!CFG.url.includes('YOUR-'))?window.supabase.createClient(CFG.url,CFG.anonKey):null;
+const ACT={vh:'แอคทีฟมาก',h:'แอคทีฟ',m:'ค่อนข้างแอคทีฟ',l:'นานๆ ครั้ง'};
+const ROLE={solo:'Solo',leader:'หัวหน้าทีม',member:'สมาชิกทีม'};
+const EXP={e1:'น้อยกว่า 1 เดือน',e2:'1–6 เดือน',e3:'6–12 เดือน',e4:'มากกว่า 1 ปี'};
+const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const oth=x=>x==='other'?'อื่นๆ':(x||'');
+const dLabel=iso=>{const [y,m,d]=iso.split('-').map(Number);return{day:d,mon:MON[m-1]+' '+(y+543),name:`${d} ${MON[m-1]} ${y+543}`}};
+const when=ts=>{try{return new Date(ts).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}catch{return ''}};
+let me=null,servers=[],apps=[],admins=[],signup=false,rows=[];
+
+function view(v){for(const x of['login','pass','dash'])$('v-'+x).classList.toggle('hide',x!==v);$('logout').classList.toggle('hide',v!=='dash'&&v!=='pass')}
+function who(){$('whoBox').innerHTML=me?`<span class="who">${esc(me)}</span>`:''}
+
+/* ---------- auth ---------- */
+$('lgMode').addEventListener('click',()=>{signup=!signup;$('lgTitle').textContent=signup?'สร้างบัญชีแอดมินใหม่':'เข้าสู่ระบบแอดมิน';
+  $('lgSub').textContent=signup?'ใช้อีเมลที่แอดมินคนอื่นเพิ่มไว้ให้แล้ว ระบบจะส่งอีเมลยืนยันไปให้':'ใช้อีเมลที่ถูกเพิ่มเป็นแอดมินไว้แล้ว';
+  $('lgBtn').textContent=signup?'สร้างบัญชี':'เข้าสู่ระบบ';$('lgMode').textContent=signup?'มีบัญชีแล้ว? เข้าสู่ระบบ':'สร้างบัญชีแอดมินใหม่';
+  $('lgPass').autocomplete=signup?'new-password':'current-password';msg('lgMsg','')});
+$('lgForm').addEventListener('submit',async e=>{e.preventDefault();
+  const email=$('lgEmail').value.trim(),password=$('lgPass').value;
+  if(!/^\S+@\S+\.\S+$/.test(email))return msg('lgMsg','กรุณากรอกอีเมลให้ถูกต้อง');
+  if(password.length<(signup?8:1))return msg('lgMsg',signup?'รหัสผ่านต้องมีอย่างน้อย 8 ตัว':'กรุณากรอกรหัสผ่าน');
+  $('lgBtn').disabled=true;
+  try{if(signup){const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}});if(error)throw error;
+      if(!data.session)msg('lgMsg','✓ สร้างบัญชีแล้ว กรุณาเปิดอีเมลแล้วกดลิงก์ยืนยัน จากนั้นกลับมาเข้าสู่ระบบ',true);else await enter()}
+    else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await enter()}
+  }catch(x){const m=String(x?.message||'');msg('lgMsg',m.includes('Invalid login')?'อีเมลหรือรหัสผ่านไม่ถูกต้อง':m.includes('not confirmed')?'ยังไม่ได้ยืนยันอีเมล กรุณากดลิงก์ในอีเมลก่อน':m.includes('registered')?'อีเมลนี้มีบัญชีแล้ว ให้เข้าสู่ระบบแทน':'เกิดข้อผิดพลาด: '+esc(m))}
+  $('lgBtn').disabled=false});
+$('lgForgot').addEventListener('click',async()=>{const email=$('lgEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return msg('lgMsg','กรอกอีเมลก่อน แล้วกด "ลืมรหัสผ่าน" อีกครั้ง');
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});msg('lgMsg',error?'ส่งอีเมลไม่สำเร็จ: '+esc(error.message):'✓ ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว',!error)});
+$('logout').addEventListener('click',async()=>{await sb.auth.signOut();me=null;who();view('login')});
+$('chgPass').addEventListener('click',()=>view('pass'));
+$('pwCancel').addEventListener('click',()=>me?view('dash'):view('login'));
+$('pwForm').addEventListener('submit',async e=>{e.preventDefault();const p=$('pw1').value;if(p.length<8)return msg('pwMsg','รหัสผ่านต้องมีอย่างน้อย 8 ตัว');
+  const {error}=await sb.auth.updateUser({password:p});if(error)return msg('pwMsg','บันทึกไม่สำเร็จ: '+esc(error.message));$('pw1').value='';msg('pwMsg','');await enter()});
+
+async function enter(){
+  const {data:{user}}=await sb.auth.getUser();if(!user){view('login');return}
+  const {data:ok}=await sb.rpc('is_admin');
+  if(!ok){await sb.auth.signOut();view('login');return msg('lgMsg',`บัญชี ${esc(user.email)} ยังไม่ได้เป็นแอดมิน ให้แอดมินคนอื่นเพิ่มอีเมลนี้ในแท็บ "แอดมิน" ก่อน`)}
+  me=user.email;who();view('dash');await loadAll();
+}
+
+/* ---------- data ---------- */
+async function loadAll(){status('กำลังโหลด…');
+  try{const [s,a,ad]=await Promise.all([sb.from('servers').select('*').order('start_date'),sb.from('applications').select('*').order('created_at'),sb.from('admins').select('*').order('added_at')]);
+    if(s.error||a.error||ad.error)throw s.error||a.error||ad.error;
+    servers=s.data;apps=a.data;admins=ad.data;status('');renderAll()}catch(x){status('โหลดข้อมูลไม่สำเร็จ: '+(x?.message||x))}}
+function renderAll(){renderApps();renderSrv();renderAdm()}
+
+function renderApps(){
+  const sel=$('aSrv'),keep=sel.value;
+  sel.innerHTML=servers.map(s=>`<option value="${esc(s.id)}">${esc(dLabel(s.start_date).name)}${s.open?'':' (ปิด)'} · ${apps.filter(a=>a.server_id===s.id).length} คน</option>`).join('')||'<option value="">ยังไม่มีเซิร์ฟเวอร์</option>';
+  if(keep&&servers.some(s=>s.id===keep))sel.value=keep;
+  const sid=sel.value,s=servers.find(x=>x.id===sid),cap=s?.cap||40;
+  const all=apps.filter(a=>a.server_id===sid).sort((a,b)=>(b.digger-a.digger)||(new Date(a.created_at)-new Date(b.created_at)));
+  const q=$('fQ').value.trim().toLowerCase(),fa=$('fAct').value,fr=$('fRole').value,fd=$('fDig').value;
+  rows=all.filter(a=>(!q||[a.name,a.uid,a.team].some(x=>(x||'').toLowerCase().includes(q)))&&(!fa||a.act===fa)&&(!fr||a.role===fr)&&(!fd||String(+a.digger)===fd));
+  $('aStats').innerHTML=[['ผู้สมัคร',all.length],['DIGGER',all.filter(a=>a.digger).length],[`ล็อบบี้ (${cap} คน)`,Math.ceil(all.length/cap)],['ทีม',new Set(all.filter(a=>a.role==='leader').map(a=>a.team)).size]].map(([a,b])=>`<div><b>${esc(b)}</b><small>${esc(a)}</small></div>`).join('');
+  $('aRows').innerHTML=rows.map((a,i)=>`<tr><td>${i+1}</td><td><b>${esc(a.name)}</b><br><small>${esc(a.uid)}</small></td><td>${esc(oth(a.nation))}</td>
+    <td><small>${esc(EXP[a.exp]||a.exp||'')}${a.history?'<br>'+esc(a.history):''}</small></td>
+    <td><span class="badge">${esc(ACT[a.act]||'-')}</span>${a.digger?'<br><span class="badge">DIGGER</span>':''}</td>
+    <td>${esc(ROLE[a.role]||'-')}${a.team?'<br><span class="badge">'+esc(a.team)+'</span>':''}</td>
+    <td><small>${esc(oth(a.app))} ${esc(a.contact)}</small></td><td><small>${esc(a.memo)}</small></td><td><small>${esc(when(a.created_at))}</small></td>
+    <td><button class="x" type="button" data-del="${esc(a.id)}">ลบ</button></td></tr>`).join('');
+  $('aEmpty').textContent=all.length?'ไม่พบผู้สมัครตามตัวกรอง':'ยังไม่มีผู้สมัคร';$('aEmpty').classList.toggle('hide',rows.length>0);
+}
+['aSrv','fAct','fRole','fDig'].forEach(id=>$(id).addEventListener('change',renderApps));$('fQ').addEventListener('input',renderApps);
+$('aRefresh').addEventListener('click',loadAll);
+$('aRows').addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(!d)return;
+  if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='ยืนยัน?';setTimeout(()=>{d.dataset.sure='';d.textContent='ลบ'},3000);return}
+  const {error}=await sb.from('applications').delete().eq('id',d.dataset.del);if(error)return status('ลบไม่สำเร็จ: '+error.message);apps=apps.filter(a=>a.id!==d.dataset.del);renderAll()});
+function csv(){const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+  const head=['ชื่อในเกม','UID','ประเทศ','เล่นมาแล้ว','สหภาพก่อนหน้า','ออนไลน์','DIGGER','บทบาท','รหัสทีม','แอป','ติดต่อ','หมายเหตุ','ภาษา','สมัครเมื่อ'];
+  return '﻿'+[head.map(q).join(',')].concat(rows.map(a=>[a.name,a.uid,oth(a.nation),EXP[a.exp]||a.exp,a.history,ACT[a.act],a.digger?'Y':'',ROLE[a.role],a.team,oth(a.app),a.contact,a.memo,a.lang,when(a.created_at)].map(q).join(','))).join('\r\n')}
+$('aCsv').addEventListener('click',()=>{const b=new Blob([csv()],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download=`amity-${$('aSrv').value||'list'}.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+$('aCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv().slice(1));$('aCopy').textContent='คัดลอกแล้ว ✓'}catch{$('aCopy').textContent='คัดลอกไม่ได้'}setTimeout(()=>$('aCopy').textContent='คัดลอก',2000)});
+
+function renderSrv(){
+  $('sList').innerHTML=servers.map(s=>{const l=dLabel(s.start_date),c=apps.filter(a=>a.server_id===s.id).length;
+    return `<div class="it"><div class="dt"><span>${esc(l.mon)}</span><b>${l.day}</b></div><div class="tx"><b>${esc(l.name)}</b><small>${esc(s.days)} วัน · ${esc(s.cap)} คน/ล็อบบี้ · ผู้สมัคร ${c} คน · ${s.open?'เปิดรับสมัคร':'ปิดรับสมัคร'}</small></div>
+    <div class="ac"><button class="btn ghost sm" type="button" data-tog="${esc(s.id)}">${s.open?'ปิดรับสมัคร':'เปิดรับสมัคร'}</button><button class="btn ghost sm" type="button" data-rm="${esc(s.id)}">ลบ</button></div></div>`}).join('')||'<p class="sub">ยังไม่มีเซิร์ฟเวอร์</p>';
+}
+$('sList').addEventListener('click',async e=>{const g=e.target.closest('[data-tog]'),r=e.target.closest('[data-rm]');
+  if(g){const s=servers.find(x=>x.id===g.dataset.tog);const {error}=await sb.from('servers').update({open:!s.open}).eq('id',s.id);if(error)return msg('sMsg','บันทึกไม่สำเร็จ: '+esc(error.message));s.open=!s.open;renderAll()}
+  if(r){const c=apps.filter(a=>a.server_id===r.dataset.rm).length;
+    if(r.dataset.sure!=='1'){r.dataset.sure='1';r.textContent=c?`ลบพร้อมผู้สมัคร ${c} คน?`:'ยืนยัน?';setTimeout(()=>{r.dataset.sure='';r.textContent='ลบ'},4000);return}
+    const {error}=await sb.from('servers').delete().eq('id',r.dataset.rm);if(error)return msg('sMsg','ลบไม่สำเร็จ: '+esc(error.message));await loadAll()}});
+$('nsAdd').addEventListener('click',async()=>{const date=$('nsDate').value;if(!date)return msg('sMsg','กรุณาเลือกวันเริ่ม');
+  const id='s'+date.replace(/-/g,'');if(servers.some(s=>s.id===id))return msg('sMsg','มีเซิร์ฟเวอร์วันนี้แล้ว');
+  const {error}=await sb.from('servers').insert({id,start_date:date,days:Math.min(90,Math.max(1,+$('nsDays').value||7)),cap:Math.min(500,Math.max(1,+$('nsCap').value||40))});
+  if(error)return msg('sMsg','เพิ่มไม่สำเร็จ: '+esc(error.message));msg('sMsg','✓ เพิ่มเซิร์ฟเวอร์แล้ว',true);await loadAll()});
+
+function renderAdm(){
+  $('admList').innerHTML=admins.map(a=>{const self=a.email.toLowerCase()===(me||'').toLowerCase();
+    return `<div class="it"><div class="tx"><b>${esc(a.email)}</b><small>เพิ่มเมื่อ ${esc(when(a.added_at))}${self?' · คุณ':''}</small></div><div class="ac">${self||admins.length<2?'':`<button class="btn ghost sm" type="button" data-rmadm="${esc(a.email)}">นำออก</button>`}</div></div>`}).join('');
+}
+$('admList').addEventListener('click',async e=>{const r=e.target.closest('[data-rmadm]');if(!r)return;
+  if(r.dataset.sure!=='1'){r.dataset.sure='1';r.textContent='ยืนยัน?';setTimeout(()=>{r.dataset.sure='';r.textContent='นำออก'},3000);return}
+  const {error}=await sb.from('admins').delete().eq('email',r.dataset.rmadm);if(error)return msg('admMsg','นำออกไม่สำเร็จ: '+esc(error.message));await loadAll()});
+$('admAdd').addEventListener('click',async()=>{const email=$('admEmail').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email))return msg('admMsg','กรุณากรอกอีเมลให้ถูกต้อง');
+  if(admins.some(a=>a.email.toLowerCase()===email))return msg('admMsg','อีเมลนี้เป็นแอดมินอยู่แล้ว');
+  const {error}=await sb.from('admins').insert({email});if(error)return msg('admMsg','เพิ่มไม่สำเร็จ: '+esc(error.message));
+  $('admEmail').value='';msg('admMsg',`✓ เพิ่ม ${esc(email)} แล้ว ส่งลิงก์หน้านี้ให้เขา แล้วให้กด "สร้างบัญชีแอดมินใหม่" ด้วยอีเมลนี้`,true);await loadAll()});
+
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('hide',p.dataset.pane!==b.dataset.tab))}));
+
+/* ---------- pixel scene (original artwork) ---------- */
+{
+const W=320,H=180,NS='http://www.w3.org/2000/svg';
+const r=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+let s='';
+// sky bands
+['#8fcbea','#9fd3ef','#b0dbf2','#c2e3f4','#d3ebf6'].forEach((c,i)=>s+=r(0,i*18,W,18,c));
+s+=r(0,90,W,90,'#d3ebf6');
+// clouds
+const cloud=(x,y,k)=>r(x+4*k,y,12*k,3*k,'#fff')+r(x,y+3*k,22*k,3*k,'#fff')+r(x+2*k,y+6*k,16*k,2*k,'#eaf4f9');
+s+=cloud(18,14,1.4)+cloud(150,8,1)+cloud(232,22,1.6)+cloud(92,34,.8);
+// mountains (stepped)
+const mtn=(x,w,h,c)=>{let o='';for(let i=0;i<h;i+=3){const ww=Math.round(w*(i+3)/h);o+=r(x+(w-ww)/2,96-h+i,ww,3,c)}return o};
+s+=mtn(-20,120,46,'#b6d1dc')+mtn(70,150,58,'#a9c6d3')+mtn(190,140,40,'#b6d1dc')+mtn(250,110,52,'#a9c6d3');
+// far pagoda
+const roof=(cx,y,w,c,c2)=>{let o='';for(let i=0;i<4;i++){const ww=w-(3-i)*4;o+=r(cx-ww/2,y+i,ww,1,i===3?c2:c)}return o+r(cx-w/2-2,y+2,2,1,c)+r(cx+w/2,y+2,2,1,c)};
+{const x=268;for(let i=0;i<5;i++){const w=32-i*4,y=94-i*10;s+=r(x-(w-10)/2,y+4,w-10,6,'#c9b48e')+r(x-2,y+5,4,4,'#6e4a32')+roof(x,y,w,'#6f7b88','#59646f')}s+=r(x-1,48,2,6,'#e8b84a')}
+// pine rows
+const pine=(x,y,h,a,b)=>{let o=r(x-1,y+h-3,2,4,'#5b4632');for(let i=0;i<h-2;i+=2){const w=2+Math.round(i*.9);o+=r(x-w/2,y+i,w,2,i%4?a:b)}return o};
+for(let i=0;i<34;i++){const x=i*10+(i%3)*3-4,h=16+(i*7)%10;s+=pine(x,102-h+(i%2)*3,h,'#7aa58a','#8bb898')}
+// houses inside the walls
+const house=(x,y,w,h,wall,rf,rf2)=>r(x,y,w,h,wall)+r(x+2,y+3,3,3,'#3a2a1c')+r(x+w-5,y+3,3,3,'#3a2a1c')+roof(x+w/2,y-4,w+6,rf,rf2);
+[[8,100,22],[36,96,26],[68,101,20],[94,98,24],[204,99,24],[232,101,20],[284,97,26],[304,101,18]].forEach(([x,y,w],i)=>s+=house(x,y,w,112-y,i%2?'#e6d6b4':'#d9c6a0',i%3?'#5f6873':'#6e5a4a',i%3?'#4d5560':'#57463a'));
+// city wall
+s+=r(0,112,W,26,'#cdbb95')+r(0,112,W,3,'#e2d3b0')+r(0,135,W,3,'#a9946c');
+for(let y=0;y<4;y++)for(let x=-(y%2)*8;x<W;x+=16)s+=r(x,116+y*5,1,5,'#b3a07a')+r(x,120+y*5,16,1,'#b3a07a');
+for(let x=0;x<W;x+=12)s+=r(x,106,7,6,'#cdbb95')+r(x,106,7,1,'#e2d3b0');
+// gate tower
+s+=r(124,100,72,38,'#cdbb95')+r(124,100,72,2,'#e2d3b0');
+for(let y=0;y<7;y++)for(let x=124-(y%2)*6;x<196;x+=12)s+=r(Math.max(124,x),104+y*5,1,5,'#b3a07a')+r(Math.max(124,x),108+y*5,12,1,'#b3a07a');
+s+=r(146,112,28,26,'#7a5f3e')+r(149,115,22,23,'#3a2a1c')+r(159,115,2,23,'#5a442c')+r(152,124,3,1,'#c9a25a')+r(165,124,3,1,'#c9a25a');
+s+=r(144,108,32,4,'#a9946c')+r(150,104,20,4,'#c9483b')+r(152,105,16,2,'#e8b84a');
+// tower hall, two-tier roof
+s+=r(132,84,56,16,'#b8483a')+r(132,84,56,2,'#d65a4a');for(let x=136;x<188;x+=8)s+=r(x,88,4,8,'#f1e4c6')+r(x+1,89,2,6,'#7a5f3e');
+s+=roof(160,78,72,'#4d5560','#3d444d')+r(124,82,72,2,'#3d444d');
+s+=r(140,68,40,10,'#b8483a')+r(144,70,32,6,'#f1e4c6');for(let x=146;x<176;x+=6)s+=r(x,70,1,6,'#7a5f3e');
+s+=roof(160,62,52,'#4d5560','#3d444d')+r(132,66,56,2,'#3d444d')+r(156,56,8,2,'#e8b84a')+r(158,54,4,2,'#e8b84a');
+// lanterns
+const lan=x=>r(x,84,1,3,'#3a2a1c')+r(x-2,87,5,5,'#e0443a')+r(x-1,88,3,3,'#ff7a5a')+r(x,92,1,2,'#e8b84a');
+s+=lan(130)+lan(190)+lan(146)+lan(174);
+// banners on the wall
+const flag=(x,c)=>`<g class="flag" style="transform-origin:${x+2}px 86px">`+r(x,84,2,28,'#5b4632')+r(x+2,86,14,10,c)+r(x+2,96,10,3,c)+r(x+6,88,4,4,'#fbf3df')+r(x+9,91,4,4,'#2a2230')+'</g>';
+[[18,'#c9483b'],[64,'#f0a92a'],[106,'#c9483b'],[208,'#c9483b'],[250,'#f0a92a'],[296,'#c9483b']].forEach(([x,c])=>s+=flag(x,c));
+// grass tiles and stone road to the gate
+s+=r(0,138,W,42,'#a9cf6a');
+for(let y=138;y<H;y+=10)s+=r(0,y,W,1,'#94bb57');
+for(let x=0;x<W;x+=20)s+=r(x,138,1,42,'#94bb57');
+for(let y=138,i=0;y<H;y+=2,i++){const w=30+i*3;s+=r(160-w/2,y,w,2,i%2?'#ddd3a6':'#e6ddb2')}
+for(let y=142;y<H;y+=8){const w=30+(y-138)*1.5;s+=r(160-w/2,y,w,1,'#c7bc8c')}
+s+=r(140,138,40,2,'#b3a07a');
+const svg=document.createElementNS(NS,'svg');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','xMidYMax slice');svg.setAttribute('shape-rendering','crispEdges');svg.setAttribute('aria-hidden','true');
+svg.innerHTML=s;document.querySelector('.scene').appendChild(svg);
+}
+
+if(!sb){status('ยังไม่ได้ตั้งค่า config.js (ใส่ URL และ anon key ของ Supabase)')}
+else{
+  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')view('pass')});
+  sb.auth.getSession().then(({data})=>{if(location.hash.includes('type=recovery'))return view('pass');data.session?enter():view('login')});
+}
+}
+</script>
+</body>
+</html>
