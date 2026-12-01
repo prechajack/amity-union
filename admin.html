@@ -250,7 +250,7 @@ function who(){$('whoBox').innerHTML=me?`<span class="who">${esc(me)}</span>`:''
 
 /* ---------- auth ---------- */
 $('lgMode').addEventListener('click',()=>{signup=!signup;$('lgTitle').textContent=signup?'สร้างบัญชีแอดมินใหม่':'เข้าสู่ระบบแอดมิน';
-  $('lgSub').textContent=signup?'ใช้อีเมลที่แอดมินคนอื่นเพิ่มไว้ให้แล้ว ระบบจะส่งอีเมลยืนยันไปให้':'ใช้อีเมลที่ถูกเพิ่มเป็นแอดมินไว้แล้ว';
+  $('lgSub').textContent=signup?'ใช้อีเมลที่แอดมินคนอื่นเพิ่มไว้ให้แล้ว ตั้งรหัสผ่านแล้วเข้าใช้ได้ทันที':'ใช้อีเมลที่ถูกเพิ่มเป็นแอดมินไว้แล้ว';
   $('lgBtn').textContent=signup?'สร้างบัญชี':'เข้าสู่ระบบ';$('lgMode').textContent=signup?'มีบัญชีแล้ว? เข้าสู่ระบบ':'สร้างบัญชีแอดมินใหม่';
   $('lgPass').autocomplete=signup?'new-password':'current-password';msg('lgMsg','')});
 $('lgForm').addEventListener('submit',async e=>{e.preventDefault();
@@ -261,7 +261,7 @@ $('lgForm').addEventListener('submit',async e=>{e.preventDefault();
   try{if(signup){const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}});if(error)throw error;
       if(!data.session)msg('lgMsg','✓ สร้างบัญชีแล้ว กรุณาเปิดอีเมลแล้วกดลิงก์ยืนยัน จากนั้นกลับมาเข้าสู่ระบบ',true);else await enter()}
     else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await enter()}
-  }catch(x){const m=String(x?.message||'');msg('lgMsg',m.includes('Invalid login')?'อีเมลหรือรหัสผ่านไม่ถูกต้อง':m.includes('not confirmed')?'ยังไม่ได้ยืนยันอีเมล กรุณากดลิงก์ในอีเมลก่อน':m.includes('registered')?'อีเมลนี้มีบัญชีแล้ว ให้เข้าสู่ระบบแทน':'เกิดข้อผิดพลาด: '+esc(m))}
+  }catch(x){const m=String(x?.message||'');msg('lgMsg',m.includes('Invalid login')?'อีเมลหรือรหัสผ่านไม่ถูกต้อง':m.includes('not confirmed')?'ยังไม่ได้ยืนยันอีเมล กรุณากดลิงก์ในอีเมลก่อน':m.includes('registered')?'อีเมลนี้มีบัญชีแล้ว ให้เข้าสู่ระบบแทน':m.includes('Database error')||m.includes('not_in_admin_list')?'อีเมลนี้ยังไม่อยู่ในรายชื่อแอดมิน ให้แอดมินคนอื่นเพิ่มอีเมลในแท็บ "แอดมิน" ก่อน':m.includes('rate limit')?'ส่งอีเมลเกินจำนวนที่ระบบอนุญาต รอสักครู่แล้วลองใหม่':'เกิดข้อผิดพลาด: '+esc(m))}
   $('lgBtn').disabled=false});
 $('lgForgot').addEventListener('click',async()=>{const email=$('lgEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return msg('lgMsg','กรอกอีเมลก่อน แล้วกด "ลืมรหัสผ่าน" อีกครั้ง');
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});msg('lgMsg',error?'ส่งอีเมลไม่สำเร็จ: '+esc(error.message):'✓ ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว',!error)});
