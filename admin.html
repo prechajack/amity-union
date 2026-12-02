@@ -183,6 +183,7 @@ td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-
     <button type="button" data-tab="apps" aria-selected="true">ผู้สมัคร</button>
     <button type="button" data-tab="srv">เซิร์ฟเวอร์</button>
     <button type="button" data-tab="adm">แอดมิน</button>
+    <button type="button" id="planBtn">วางแผนและจัดทีม ↗</button>
     <button type="button" id="chgPass" style="margin-left:auto">เปลี่ยนรหัสผ่าน</button>
   </div>
 
@@ -343,6 +344,7 @@ $('admAdd').addEventListener('click',async()=>{const email=$('admEmail').value.t
   const {error}=await sb.from('admins').insert({email});if(error)return msg('admMsg','เพิ่มไม่สำเร็จ: '+esc(error.message));
   $('admEmail').value='';msg('admMsg',`✓ เพิ่ม ${esc(email)} แล้ว ส่งลิงก์หน้านี้ให้เขา แล้วให้กด "สร้างบัญชีแอดมินใหม่" ด้วยอีเมลนี้`,true);await loadAll()});
 
+$('planBtn').addEventListener('click',()=>{location.href='plan.html'+($('aSrv').value?'?srv='+encodeURIComponent($('aSrv').value):'')});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
   document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('hide',p.dataset.pane!==b.dataset.tab))}));
