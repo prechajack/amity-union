@@ -206,8 +206,9 @@ td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-
   </div>
 
   <div data-pane="srv" class="hide">
-    <h2>เซิร์ฟเวอร์</h2><p class="sub">ปิดรับสมัครได้ทุกเมื่อ · ลบเซิร์ฟเวอร์จะลบใบสมัครของเซิร์ฟเวอร์นั้นทั้งหมดด้วย</p>
+    <h2>เซิร์ฟเวอร์</h2><p class="sub">ปิดรับสมัครได้ทุกเมื่อ · กด "เก็บเข้าคลัง" เพื่อซ่อนเซิร์ฟเวอร์ที่จบแล้ว ข้อมูลผู้สมัครและแผนที่ยังอยู่ครบ ดูและดาวน์โหลดได้ในแท็บผู้สมัคร</p>
     <div class="list" id="sList"></div>
+    <details id="archBox" style="margin-top:14px" class="hide"><summary style="cursor:pointer;font-weight:600">คลังเซิร์ฟเวอร์ที่เก็บไว้ (<span id="archCount">0</span>)</summary><div class="list" id="aList" style="margin-top:10px"></div></details>
     <h2 style="margin-top:22px;font-size:18px" id="nsTitle">เพิ่มเซิร์ฟเวอร์</h2>
     <div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
       <div><label class="lbl" for="nsDate">วันเริ่ม</label><input type="date" id="nsDate"></div>
@@ -288,7 +289,7 @@ function renderAll(){renderApps();renderSrv();renderAdm()}
 
 function renderApps(){
   const sel=$('aSrv'),keep=sel.value;
-  sel.innerHTML=servers.map(s=>`<option value="${esc(s.id)}">${esc(dLabel(s.start_date).name)}${s.open?'':' (ปิด)'} · ${apps.filter(a=>a.server_id===s.id).length} คน</option>`).join('')||'<option value="">ยังไม่มีเซิร์ฟเวอร์</option>';
+  sel.innerHTML=servers.map(s=>`<option value="${esc(s.id)}">${esc(dLabel(s.start_date).name)}${s.archived?' (คลัง)':s.open?'':' (ปิด)'} · ${apps.filter(a=>a.server_id===s.id).length} คน</option>`).join('')||'<option value="">ยังไม่มีเซิร์ฟเวอร์</option>';
   if(keep&&servers.some(s=>s.id===keep))sel.value=keep;
   const sid=sel.value,s=servers.find(x=>x.id===sid),cap=s?.cap||40;
   const all=apps.filter(a=>a.server_id===sid).sort((a,b)=>(b.digger-a.digger)||(new Date(a.created_at)-new Date(b.created_at)));
@@ -317,24 +318,32 @@ function csv(){const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
 $('aCsv').addEventListener('click',()=>{const b=new Blob([csv()],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download=`amity-${$('aSrv').value||'list'}.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)});
 $('aCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv().slice(1));$('aCopy').textContent='คัดลอกแล้ว ✓'}catch{$('aCopy').textContent='คัดลอกไม่ได้'}setTimeout(()=>$('aCopy').textContent='คัดลอก',2000)});
 
+function srvItem(s,actions){const l=dLabel(s.start_date),c=apps.filter(a=>a.server_id===s.id).length;
+  return `<div class="it"><div class="dt"><span>${esc(l.mon)}</span><b>${l.day}</b></div><div class="tx"><b>${esc(l.name)}</b><small>${esc(s.days)} วัน · ${esc(s.cap)} คน/ล็อบบี้ · ผู้สมัคร ${c} คน · ${s.archived?'เก็บในคลัง':s.open?'เปิดรับสมัคร':'ปิดรับสมัคร'}</small></div><div class="ac">${actions}</div></div>`}
 function renderSrv(){
-  $('sList').innerHTML=servers.map(s=>{const l=dLabel(s.start_date),c=apps.filter(a=>a.server_id===s.id).length;
-    return `<div class="it"><div class="dt"><span>${esc(l.mon)}</span><b>${l.day}</b></div><div class="tx"><b>${esc(l.name)}</b><small>${esc(s.days)} วัน · ${esc(s.cap)} คน/ล็อบบี้ · ผู้สมัคร ${c} คน · ${s.open?'เปิดรับสมัคร':'ปิดรับสมัคร'}</small></div>
-    <div class="ac"><button class="btn ghost sm" type="button" data-edit="${esc(s.id)}">แก้ไขวัน</button><button class="btn ghost sm" type="button" data-tog="${esc(s.id)}">${s.open?'ปิดรับสมัคร':'เปิดรับสมัคร'}</button><button class="btn ghost sm" type="button" data-rm="${esc(s.id)}">ลบ</button></div></div>`}).join('')||'<p class="sub">ยังไม่มีเซิร์ฟเวอร์</p>';
+  const act=servers.filter(s=>!s.archived),arc=servers.filter(s=>s.archived);
+  $('sList').innerHTML=act.map(s=>srvItem(s,`<button class="btn ghost sm" type="button" data-edit="${esc(s.id)}">แก้ไขวัน</button><button class="btn ghost sm" type="button" data-tog="${esc(s.id)}">${s.open?'ปิดรับสมัคร':'เปิดรับสมัคร'}</button><button class="btn ghost sm" type="button" data-arc="${esc(s.id)}">เก็บเข้าคลัง</button>`)).join('')||'<p class="sub">ยังไม่มีเซิร์ฟเวอร์ที่ใช้งานอยู่</p>';
+  $('archBox').classList.toggle('hide',!arc.length);$('archCount').textContent=arc.length;
+  $('aList').innerHTML=arc.map(s=>srvItem(s,`<button class="btn ghost sm" type="button" data-restore="${esc(s.id)}">นำกลับมาใช้</button><button class="btn ghost sm" type="button" data-rm="${esc(s.id)}">ลบถาวร</button>`)).join('');
 }
 let editSrv=null;
 function srvForm(s){editSrv=s?s.id:null;$('nsTitle').textContent=s?'แก้ไขเซิร์ฟเวอร์ '+dLabel(s.start_date).name:'เพิ่มเซิร์ฟเวอร์';
   $('nsAdd').textContent=s?'บันทึกการแก้ไข':'+ เพิ่มเซิร์ฟเวอร์';$('nsCancel').classList.toggle('hide',!s);
   $('nsDate').value=s?s.start_date:'';$('nsDays').value=s?s.days:7;$('nsCap').value=s?s.cap:40;msg('sMsg','');if(s)$('nsTitle').scrollIntoView({behavior:'smooth',block:'center'})}
 $('nsCancel').addEventListener('click',()=>srvForm(null));
-$('sList').addEventListener('click',async e=>{const g=e.target.closest('[data-tog]'),r=e.target.closest('[data-rm]'),ed=e.target.closest('[data-edit]');
+$('aList').addEventListener('click',e=>srvAction(e));
+$('sList').addEventListener('click',e=>srvAction(e));
+async function srvAction(e){const g=e.target.closest('[data-tog]'),r=e.target.closest('[data-rm]'),ed=e.target.closest('[data-edit]'),ar=e.target.closest('[data-arc]'),rs=e.target.closest('[data-restore]');
+  if(ar){if(ar.dataset.sure!=='1'){ar.dataset.sure='1';ar.textContent='ยืนยันเก็บ?';setTimeout(()=>{ar.dataset.sure='';ar.textContent='เก็บเข้าคลัง'},4000);return}
+    const {error}=await sb.from('servers').update({archived:true,open:false}).eq('id',ar.dataset.arc);if(error)return msg('sMsg','บันทึกไม่สำเร็จ: '+esc(error.message));msg('sMsg','✓ เก็บเข้าคลังแล้ว ข้อมูลผู้สมัครยังอยู่ครบ',true);await loadAll();return}
+  if(rs){const {error}=await sb.from('servers').update({archived:false}).eq('id',rs.dataset.restore);if(error)return msg('sMsg','บันทึกไม่สำเร็จ: '+esc(error.message));msg('sMsg','✓ นำกลับมาแล้ว (ยังปิดรับสมัครอยู่ กดเปิดรับสมัครได้)',true);await loadAll();return}
   if(ed){srvForm(servers.find(x=>x.id===ed.dataset.edit));return}
   if(g){const s=servers.find(x=>x.id===g.dataset.tog);const {error}=await sb.from('servers').update({open:!s.open}).eq('id',s.id);if(error)return msg('sMsg','บันทึกไม่สำเร็จ: '+esc(error.message));s.open=!s.open;renderAll()}
   if(r){const c=apps.filter(a=>a.server_id===r.dataset.rm).length;
-    if(r.dataset.sure!=='1'){r.dataset.sure='1';r.textContent=c?`ลบพร้อมผู้สมัคร ${c} คน?`:'ยืนยัน?';setTimeout(()=>{r.dataset.sure='';r.textContent='ลบ'},4000);return}
-    const {error}=await sb.from('servers').delete().eq('id',r.dataset.rm);if(error)return msg('sMsg','ลบไม่สำเร็จ: '+esc(error.message));await loadAll()}});
+    if(r.dataset.sure!=='1'){r.dataset.sure='1';r.textContent=c?`ลบถาวรพร้อมผู้สมัคร ${c} คน? กู้คืนไม่ได้`:'ยืนยันลบถาวร?';setTimeout(()=>{r.dataset.sure='';r.textContent='ลบถาวร'},5000);return}
+    const {error}=await sb.from('servers').delete().eq('id',r.dataset.rm);if(error)return msg('sMsg','ลบไม่สำเร็จ: '+esc(error.message));await loadAll()}}
 $('nsAdd').addEventListener('click',async()=>{const date=$('nsDate').value;if(!date)return msg('sMsg','กรุณาเลือกวันเริ่ม');
-  if(servers.some(s=>s.start_date===date&&s.id!==editSrv))return msg('sMsg','มีเซิร์ฟเวอร์วันนี้แล้ว');
+  if(servers.some(s=>s.start_date===date&&s.id!==editSrv&&!s.archived))return msg('sMsg','มีเซิร์ฟเวอร์วันนี้แล้ว');
   const days=Math.min(90,Math.max(1,+$('nsDays').value||7)),cap=Math.min(500,Math.max(1,+$('nsCap').value||40));
   if(editSrv){const {error}=await sb.from('servers').update({start_date:date,days,cap}).eq('id',editSrv);
     if(error)return msg('sMsg','บันทึกไม่สำเร็จ: '+esc(error.message));srvForm(null);msg('sMsg','✓ แก้ไขเซิร์ฟเวอร์แล้ว ผู้สมัครเดิมย้ายตามไปด้วย',true);await loadAll();return}
