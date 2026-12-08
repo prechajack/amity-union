@@ -208,13 +208,13 @@ td .x{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;min-
   <div data-pane="srv" class="hide">
     <h2>เซิร์ฟเวอร์</h2><p class="sub">ปิดรับสมัครได้ทุกเมื่อ · ลบเซิร์ฟเวอร์จะลบใบสมัครของเซิร์ฟเวอร์นั้นทั้งหมดด้วย</p>
     <div class="list" id="sList"></div>
-    <h2 style="margin-top:22px;font-size:18px">เพิ่มเซิร์ฟเวอร์</h2>
+    <h2 style="margin-top:22px;font-size:18px" id="nsTitle">เพิ่มเซิร์ฟเวอร์</h2>
     <div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
       <div><label class="lbl" for="nsDate">วันเริ่ม</label><input type="date" id="nsDate"></div>
       <div><label class="lbl" for="nsDays">จำนวนวัน</label><input type="number" id="nsDays" value="7" min="1" max="90"></div>
       <div><label class="lbl" for="nsCap">คนต่อล็อบบี้</label><input type="number" id="nsCap" value="40" min="1" max="500"></div>
     </div>
-    <button class="btn dark" id="nsAdd" type="button" style="margin-top:12px">+ เพิ่มเซิร์ฟเวอร์</button>
+    <div class="row" style="margin-top:12px"><button class="btn dark" id="nsAdd" type="button" style="flex:0 1 auto">+ เพิ่มเซิร์ฟเวอร์</button><button class="btn ghost hide" id="nsCancel" type="button" style="flex:0 1 auto">ยกเลิกแก้ไข</button></div>
     <div id="sMsg"></div>
   </div>
 
@@ -320,15 +320,25 @@ $('aCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 function renderSrv(){
   $('sList').innerHTML=servers.map(s=>{const l=dLabel(s.start_date),c=apps.filter(a=>a.server_id===s.id).length;
     return `<div class="it"><div class="dt"><span>${esc(l.mon)}</span><b>${l.day}</b></div><div class="tx"><b>${esc(l.name)}</b><small>${esc(s.days)} วัน · ${esc(s.cap)} คน/ล็อบบี้ · ผู้สมัคร ${c} คน · ${s.open?'เปิดรับสมัคร':'ปิดรับสมัคร'}</small></div>
-    <div class="ac"><button class="btn ghost sm" type="button" data-tog="${esc(s.id)}">${s.open?'ปิดรับสมัคร':'เปิดรับสมัคร'}</button><button class="btn ghost sm" type="button" data-rm="${esc(s.id)}">ลบ</button></div></div>`}).join('')||'<p class="sub">ยังไม่มีเซิร์ฟเวอร์</p>';
+    <div class="ac"><button class="btn ghost sm" type="button" data-edit="${esc(s.id)}">แก้ไขวัน</button><button class="btn ghost sm" type="button" data-tog="${esc(s.id)}">${s.open?'ปิดรับสมัคร':'เปิดรับสมัคร'}</button><button class="btn ghost sm" type="button" data-rm="${esc(s.id)}">ลบ</button></div></div>`}).join('')||'<p class="sub">ยังไม่มีเซิร์ฟเวอร์</p>';
 }
-$('sList').addEventListener('click',async e=>{const g=e.target.closest('[data-tog]'),r=e.target.closest('[data-rm]');
+let editSrv=null;
+function srvForm(s){editSrv=s?s.id:null;$('nsTitle').textContent=s?'แก้ไขเซิร์ฟเวอร์ '+dLabel(s.start_date).name:'เพิ่มเซิร์ฟเวอร์';
+  $('nsAdd').textContent=s?'บันทึกการแก้ไข':'+ เพิ่มเซิร์ฟเวอร์';$('nsCancel').classList.toggle('hide',!s);
+  $('nsDate').value=s?s.start_date:'';$('nsDays').value=s?s.days:7;$('nsCap').value=s?s.cap:40;msg('sMsg','');if(s)$('nsTitle').scrollIntoView({behavior:'smooth',block:'center'})}
+$('nsCancel').addEventListener('click',()=>srvForm(null));
+$('sList').addEventListener('click',async e=>{const g=e.target.closest('[data-tog]'),r=e.target.closest('[data-rm]'),ed=e.target.closest('[data-edit]');
+  if(ed){srvForm(servers.find(x=>x.id===ed.dataset.edit));return}
   if(g){const s=servers.find(x=>x.id===g.dataset.tog);const {error}=await sb.from('servers').update({open:!s.open}).eq('id',s.id);if(error)return msg('sMsg','บันทึกไม่สำเร็จ: '+esc(error.message));s.open=!s.open;renderAll()}
   if(r){const c=apps.filter(a=>a.server_id===r.dataset.rm).length;
     if(r.dataset.sure!=='1'){r.dataset.sure='1';r.textContent=c?`ลบพร้อมผู้สมัคร ${c} คน?`:'ยืนยัน?';setTimeout(()=>{r.dataset.sure='';r.textContent='ลบ'},4000);return}
     const {error}=await sb.from('servers').delete().eq('id',r.dataset.rm);if(error)return msg('sMsg','ลบไม่สำเร็จ: '+esc(error.message));await loadAll()}});
 $('nsAdd').addEventListener('click',async()=>{const date=$('nsDate').value;if(!date)return msg('sMsg','กรุณาเลือกวันเริ่ม');
-  const id='s'+date.replace(/-/g,'');if(servers.some(s=>s.id===id))return msg('sMsg','มีเซิร์ฟเวอร์วันนี้แล้ว');
+  if(servers.some(s=>s.start_date===date&&s.id!==editSrv))return msg('sMsg','มีเซิร์ฟเวอร์วันนี้แล้ว');
+  const days=Math.min(90,Math.max(1,+$('nsDays').value||7)),cap=Math.min(500,Math.max(1,+$('nsCap').value||40));
+  if(editSrv){const {error}=await sb.from('servers').update({start_date:date,days,cap}).eq('id',editSrv);
+    if(error)return msg('sMsg','บันทึกไม่สำเร็จ: '+esc(error.message));srvForm(null);msg('sMsg','✓ แก้ไขเซิร์ฟเวอร์แล้ว ผู้สมัครเดิมย้ายตามไปด้วย',true);await loadAll();return}
+  let id='s'+date.replace(/-/g,'');while(servers.some(s=>s.id===id))id+='b';
   const {error}=await sb.from('servers').insert({id,start_date:date,days:Math.min(90,Math.max(1,+$('nsDays').value||7)),cap:Math.min(500,Math.max(1,+$('nsCap').value||40))});
   if(error)return msg('sMsg','เพิ่มไม่สำเร็จ: '+esc(error.message));msg('sMsg','✓ เพิ่มเซิร์ฟเวอร์แล้ว',true);await loadAll()});
 
