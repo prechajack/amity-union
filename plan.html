@@ -292,7 +292,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="axes"><label>X <input name="x" type="number" step="1" min="0" max="600" placeholder="0–600"></label>
 <label>Y <input name="y" type="number" step="1" min="0" max="600" placeholder="0–600"></label></div>
 <label id="troop-field">สายทหาร <select name="troop"><option value="">ยังไม่ระบุ</option><option value="tank">แทงค์</option><option value="spear">หอก</option><option value="archer">ธนู</option><option value="cav">ม้า</option></select></label>
-<label id="team-field">ทีม <select name="team"><option value="">ยังไม่มีทีม</option><option value="A">ทีม A</option><option value="B">ทีม B</option><option value="C">ทีม C</option></select></label>
+<label id="team-field">ทีม <select name="team"><option value="">ยังไม่มีทีม</option></select></label>
 <label id="party-field">ปาร์ตี้ <input name="party" maxlength="40" placeholder="ยังไม่ระบุก็ได้"></label>
 <label id="role-field">บทบาทสมาชิก<select name="memberRole"><option value="">สมาชิกทั่วไป</option><option value="leader">ผู้นำ</option><option value="diplomat">นักการทูต</option><option value="dig">ม้าขุด</option></select></label><div id="ex1-field"><label for="ex1-name">EX 1</label><div class="ex-field"><img id="ex1-pic" alt="" hidden><input id="ex1-name" name="ex1" maxlength="60" placeholder="เลือกหรือพิมพ์ชื่อ"><button type="button" id="ex1-open" aria-label="เลือกรูปอาวุธ EX 1" aria-haspopup="dialog">▾</button></div></div>
 <div id="ex2-field"><label for="ex2-name">EX 2</label><div class="ex-field"><img id="ex2-pic" alt="" hidden><input id="ex2-name" name="ex2" maxlength="60" placeholder="เลือกหรือพิมพ์ชื่อ"><button type="button" id="ex2-open" aria-label="เลือกรูปอาวุธ EX 2" aria-haspopup="dialog">▾</button></div></div>
@@ -304,6 +304,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </section>
 <section class="panel">
 <h2>สรุปทีม</h2>
+<label style="display:flex;align-items:center;gap:6px;margin-top:4px">จำนวนทีม <select id="team-count" style="width:auto"></select></label>
 <table id="team-summary" class="team-table"></table>
 <div class="actions" style="margin:5px 0 12px"><button type="button" id="auto-team" class="primary">จัดทีมอัตโนมัติ</button><button type="button" id="clear-team">ล้างทีม</button></div>
 <h2>ผู้เล่นในรอบนี้</h2>
@@ -472,7 +473,11 @@ const yInput = form.elements.namedItem('y');
 const troopInput = form.elements.namedItem('troop');
 const teamInput = form.elements.namedItem('team');
 const teamFilter = byId('team-filter');
-const teamTypes = new Map([['A',{name:'ทีม A',color:'#E2574C'}],['B',{name:'ทีม B',color:'#3F8FD8'}],['C',{name:'ทีม C',color:'#3FA66A'}]]);
+const ALL_TEAMS = [['A','#E2574C'],['B','#3F8FD8'],['C','#3FA66A'],['D','#9B59B6'],['E','#F39C12'],['F','#16A5A5'],['G','#E84393'],['H','#8D6E63'],['I','#2E3FA8'],['J','#6B7B7C']]
+  .map(([id, color]) => [id, {name: 'ทีม ' + id, color}]);
+const anyTeam = new Set(ALL_TEAMS.map(([id]) => id));
+let teamTypes = new Map(ALL_TEAMS.slice(0, 3));
+let serverInfo = new Map();
 const partyInput = form.elements.namedItem('party');
 const roleInput = form.elements.namedItem('memberRole');
 const roles = new Map([
@@ -522,16 +527,45 @@ function option(value, label) {
 
 troopFilter.replaceChildren(option('*', 'ทุกสาย'), ...Array.from(troopTypes, ([id, type]) => option(id, type.name)));
 troopFilter.value = '*';
-teamFilter.replaceChildren(option('*', 'ทุกทีม'), ...Array.from(teamTypes, ([id, t]) => option('team:' + id, t.name)), option('team:', 'ยังไม่มีทีม'));
-teamFilter.value = '*';
-teamFilter.addEventListener('change', render);
-for (const [id, t] of teamTypes) {
-  const label = document.createElement('span');
-  label.innerHTML = '<span class="team-dot"></span>';
-  label.firstChild.style.background = t.color;
-  label.append(t.name);
-  byId('legend').append(label);
+function setTeamCount(n) {
+  n = Math.max(2, Math.min(10, Number(n) || 3));
+  teamTypes = new Map(ALL_TEAMS.slice(0, n));
+  const keepFilter = teamFilter.value;
+  teamFilter.replaceChildren(option('*', 'ทุกทีม'), ...Array.from(teamTypes, ([id, t]) => option('team:' + id, t.name)), option('team:', 'ยังไม่มีทีม'));
+  teamFilter.value = [...teamFilter.options].some(o => o.value === keepFilter) ? keepFilter : '*';
+  const keepTeam = teamInput.value;
+  teamInput.replaceChildren(option('', 'ยังไม่มีทีม'), ...Array.from(teamTypes, ([id, t]) => option(id, t.name)));
+  teamInput.value = teamTypes.has(keepTeam) ? keepTeam : '';
+  byId('team-count').value = String(n);
+  byId('legend').querySelectorAll('.team-leg').forEach(e => e.remove());
+  const first = byId('legend').firstChild;
+  for (const [id, t] of teamTypes) {
+    const label = document.createElement('span');
+    label.className = 'team-leg';
+    label.innerHTML = '<span class="team-dot"></span>';
+    label.firstChild.style.background = t.color;
+    label.append(t.name);
+    byId('legend').insertBefore(label, first);
+  }
 }
+byId('team-count').replaceChildren(...Array.from({length: 9}, (_, i) => option(String(i + 2), (i + 2) + ' ทีม (A–' + ALL_TEAMS[i + 1][0] + ')')));
+setTeamCount(3);
+teamFilter.addEventListener('change', render);
+byId('team-count').addEventListener('change', async event => {
+  const round = server.value, n = Number(event.target.value);
+  const keep = new Set(ALL_TEAMS.slice(0, n).map(([id]) => id));
+  const outside = currentRows().filter(r => !isWeapon(r) && r.team && !keep.has(r.team));
+  if (outside.length && !await ask(outside.length + ' คนอยู่ในทีมที่จะถูกตัดออก จะย้ายไปเป็น "ยังไม่มีทีม" ต้องการลดจำนวนทีมไหม?')) {
+    event.target.value = String(teamTypes.size); return;
+  }
+  const {error} = await sb.from('servers').update({team_count: n}).eq('id', round);
+  if (error) { status.textContent = 'บันทึกจำนวนทีมไม่สำเร็จ: ' + error.message; event.target.value = String(teamTypes.size); return; }
+  if (serverInfo.has(round)) serverInfo.get(round).team_count = n;
+  setTeamCount(n);
+  if (outside.length) save(records.map(r => !isWeapon(r) && r.team && !keep.has(r.team) ? {...r, team: ''} : r));
+  render();
+  status.textContent = 'ตั้งจำนวนทีมเป็น ' + n + ' ทีมแล้ว';
+});
 for (const type of troopTypes.values()) {
   const label = document.createElement('span');
   label.textContent = '● ' + type.name;
@@ -541,7 +575,7 @@ for (const type of troopTypes.values()) {
 }
 
 const toDB = r => ({server_id: r.server, id: r.id, uid: r.uid || null, kind: isWeapon(r) ? 'weapon' : 'player',
-  name: (r.name || '').slice(0, 60), troop: r.troop || null, team: teamTypes.has(r.team) ? r.team : null,
+  name: (r.name || '').slice(0, 60), troop: r.troop || null, team: anyTeam.has(r.team) ? r.team : null,
   party: r.party ? r.party.slice(0, 40) : null, member_role: r.memberRole || null,
   x: inBoard(r.x) ? r.x : null, y: inBoard(r.y) ? r.y : null, ex1: r.ex1 || null, ex2: r.ex2 || null});
 const fromDB = d => ({server: d.server_id, id: d.id, uid: d.uid || '', ...(d.kind === 'weapon' ? {kind: 'weapon'} : {}),
@@ -597,6 +631,7 @@ async function loadServer() {
   const err = p.error || a.error || m.error;
   if (err) { status.textContent = 'โหลดข้อมูลไม่สำเร็จ: ' + err.message; return; }
   if (round !== server.value) return;
+  setTeamCount(serverInfo.get(round)?.team_count || 3);
   planRows = p.data.map(fromDB);
   apps = a.data;
   annotations = uniqueShields(m.data.map(d => ({id: d.id, server: d.server_id, kind: d.kind, number: d.number, name: d.name || '', x: d.x, y: d.y})));
@@ -976,7 +1011,7 @@ function render() {
     ...parties.map(party => option('party:' + party, party))];
   partyFilter.replaceChildren(...partyOptions);
   partyFilter.value = partyOptions.some(item => item.value === selectedParty) ? selectedParty : '*';
-  const teamOrder = t => ['A', 'B', 'C'].includes(t) ? t : 'Z';
+  const teamOrder = t => teamTypes.has(t) ? t : 'Z';
   const troopOrder = r => ['tank', 'spear', 'archer', 'cav', 'unknown'].indexOf(troopKey(r));
   const rows = visibleRows().filter(row => !isWeapon(row)).sort((a, b) => teamOrder(a.team).localeCompare(teamOrder(b.team)) ||
     troopOrder(a) - troopOrder(b) || a.name.localeCompare(b.name, 'th'));
@@ -1030,13 +1065,13 @@ byId('auto-team').onclick = async () => {
   const players = currentRows().filter(r => !isWeapon(r));
   const todo = players.filter(r => !teamTypes.has(r.team));
   if (!todo.length) { status.textContent = 'ทุกคนมีทีมแล้ว'; return; }
-  if (!await ask('จัดทีมให้ ' + todo.length + ' คนที่ยังไม่มีทีม โดยกระจายแต่ละสายทหารให้เท่ากันใน A, B, C? (คนที่มีทีมแล้วไม่เปลี่ยน)')) return;
-  const count = {A: {}, B: {}, C: {}}, total = {A: 0, B: 0, C: 0};
+  if (!await ask('จัดทีมให้ ' + todo.length + ' คนที่ยังไม่มีทีม โดยกระจายแต่ละสายทหารให้เท่ากันใน ' + teamTypes.size + ' ทีม (' + [...teamTypes.keys()].join(', ') + ')? (คนที่มีทีมแล้วไม่เปลี่ยน)')) return;
+  const ids = [...teamTypes.keys()], count = Object.fromEntries(ids.map(id => [id, {}])), total = Object.fromEntries(ids.map(id => [id, 0]));
   for (const r of players) if (teamTypes.has(r.team)) { count[r.team][troopKey(r)] = (count[r.team][troopKey(r)] || 0) + 1; total[r.team]++; }
   const assigned = new Map();
   for (const t of ['tank', 'spear', 'archer', 'cav', 'unknown']) {
     for (const r of todo.filter(x => troopKey(x) === t).sort((a, b) => a.name.localeCompare(b.name, 'th'))) {
-      const best = ['A', 'B', 'C'].sort((a, b) => ((count[a][t] || 0) - (count[b][t] || 0)) || (total[a] - total[b]) || a.localeCompare(b))[0];
+      const best = [...ids].sort((a, b) => ((count[a][t] || 0) - (count[b][t] || 0)) || (total[a] - total[b]) || a.localeCompare(b))[0];
       count[best][t] = (count[best][t] || 0) + 1; total[best]++;
       assigned.set(r.id, best);
     }
@@ -1306,6 +1341,7 @@ async function boot() {
   if (!ok) { gate('<div>หน้านี้สำหรับแอดมินเท่านั้น<br><br><a href="admin.html">เข้าสู่ระบบที่หลังบ้าน</a></div>'); return; }
   const {data: servers, error} = await sb.from('servers').select('*').order('start_date');
   if (error) { status.textContent = 'โหลดเซิร์ฟเวอร์ไม่สำเร็จ: ' + error.message; return; }
+  serverInfo = new Map(servers.map(s => [s.id, s]));
   server.replaceChildren(...servers.map(s => { const [y, m, d] = s.start_date.split('-').map(Number);
     return option(s.id, d + ' ' + MON[m - 1] + ' ' + (y + 543) + (s.open ? '' : ' (ปิด)')); }));
   const want = new URLSearchParams(location.search).get('srv');
