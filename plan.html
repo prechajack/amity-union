@@ -60,6 +60,7 @@ canvas.placing { cursor: crosshair; }
 canvas.dragging { cursor: grabbing; }
 #summary { color: var(--muted); font-size: 10px; }
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; flex: 0 1 290px; }
+.list-tools{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:5px;margin:4px 0 6px}.list-tools input,.list-tools select{width:100%}
 .team-table{width:100%;border-collapse:collapse;font-size:10.5px;margin:4px 0 2px}.team-table th,.team-table td{border-bottom:1px solid var(--border);padding:2px 3px;text-align:center}.team-table th:first-child,.team-table td:first-child{text-align:left}.team-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#162822;color:#F5E9CD;font-size:15px;text-align:center;padding:20px}#gate a{color:#E3BB70}
 canvas { position: absolute; inset: 0; margin: auto; display: block; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border); background: #121c15; touch-action: none; }
@@ -308,6 +309,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <table id="team-summary" class="team-table"></table>
 <div class="actions" style="margin:5px 0 12px"><button type="button" id="auto-team" class="primary">จัดทีมอัตโนมัติ</button><button type="button" id="clear-team">ล้างทีม</button></div>
 <h2>ผู้เล่นในรอบนี้</h2>
+<div class="list-tools"><input id="player-search" type="search" placeholder="ค้นหาชื่อหรือ UID" aria-label="ค้นหาชื่อหรือ UID" autocomplete="off">
+<select id="player-sort" aria-label="เรียงรายชื่อ"><option value="name">ชื่อ ก–ฮ / A–Z</option><option value="team">ทีม → ชื่อ</option><option value="troop">สายทหาร → ชื่อ</option></select></div>
 <ul id="players"></ul>
 <h2 hidden>อาวุธเฉพาะ</h2>
 <ul id="weapons" hidden></ul>
@@ -551,6 +554,9 @@ function setTeamCount(n) {
 byId('team-count').replaceChildren(...Array.from({length: 9}, (_, i) => option(String(i + 2), (i + 2) + ' ทีม (A–' + ALL_TEAMS[i + 1][0] + ')')));
 setTeamCount(3);
 teamFilter.addEventListener('change', render);
+try { const saved = localStorage.getItem('amity-plan-sort'); if (saved) byId('player-sort').value = saved; } catch {}
+byId('player-sort').addEventListener('change', () => { try { localStorage.setItem('amity-plan-sort', byId('player-sort').value); } catch {} render(); });
+byId('player-search').addEventListener('input', render);
 byId('team-count').addEventListener('change', async event => {
   const round = server.value, n = Number(event.target.value);
   const keep = new Set(ALL_TEAMS.slice(0, n).map(([id]) => id));
@@ -1013,8 +1019,13 @@ function render() {
   partyFilter.value = partyOptions.some(item => item.value === selectedParty) ? selectedParty : '*';
   const teamOrder = t => teamTypes.has(t) ? t : 'Z';
   const troopOrder = r => ['tank', 'spear', 'archer', 'cav', 'unknown'].indexOf(troopKey(r));
-  const rows = visibleRows().filter(row => !isWeapon(row)).sort((a, b) => teamOrder(a.team).localeCompare(teamOrder(b.team)) ||
-    troopOrder(a) - troopOrder(b) || a.name.localeCompare(b.name, 'th'));
+  const byName = (a, b) => a.name.localeCompare(b.name, ['th', 'en'], {sensitivity: 'base', numeric: true});
+  const sortMode = byId('player-sort').value;
+  const query = byId('player-search').value.trim().toLowerCase();
+  const rows = visibleRows().filter(row => !isWeapon(row))
+    .filter(row => !query || row.name.toLowerCase().includes(query) || (row.uid || '').includes(query))
+    .sort((a, b) => sortMode === 'team' ? (teamOrder(a.team).localeCompare(teamOrder(b.team)) || byName(a, b)) :
+      sortMode === 'troop' ? (troopOrder(a) - troopOrder(b) || byName(a, b)) : byName(a, b));
   renderTeams(allRows.filter(row => !isWeapon(row)));
   const weaponRows = allRows.filter(isWeapon);
   list.replaceChildren();
